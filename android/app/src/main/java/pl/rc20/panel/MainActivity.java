@@ -41,7 +41,7 @@ public class MainActivity extends Activity {
         web=new WebView(this);web.setBackgroundColor(0xff101215);
         root.addView(web);setContentView(root);
         WebSettings settings=web.getSettings();
-        settings.setJavaScriptEnabled(true);settings.setAllowFileAccess(false);
+        settings.setDomStorageEnabled(true);settings.setJavaScriptEnabled(true);settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);settings.setBlockNetworkLoads(true);
         web.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r){return true;}

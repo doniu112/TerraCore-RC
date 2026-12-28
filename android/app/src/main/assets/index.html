@@ -42,36 +42,207 @@ nav{background:#191c20;border-color:#33373c;padding:8px 6px 9px;justify-content:
 #clearLights{background:#1c1f24;color:#e3e5e9;margin-top:14px}#clearLights svg{color:#ff987e}#hint{min-height:18px}#data{font-size:13px;color:#c4cbd2}#inputs,#work{color:#d0d5dc;font-size:14px}.overview{background:linear-gradient(115deg,#24282e,#181b1e);border:1px solid var(--edge);border-radius:17px;overflow:hidden;padding:15px}.overview .card{padding:0;margin:6px 0 0;background:none;border:none}.overview h2{margin:0;font-size:20px;color:var(--a)}.overview .full{background:#303338;min-height:44px}
 @media(max-height:700px) and (orientation:portrait){main{padding-top:12px}header{margin-bottom:9px}.pad{gap:6px;margin-top:9px}.lamp{min-height:80px;padding:5px 1px}.lamp svg{width:26px;height:26px;margin:2px 0}#clearLights{margin-top:9px;min-height:43px}.scene{margin:15px 0}}
 @media(min-width:570px) and (orientation:landscape){main{max-width:960px;padding:10px 16px 70px}header{margin-bottom:8px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.hero h1{font-size:24px}.hero p{font-size:13px;margin:6px 0}.hero .full{min-height:43px;padding:8px;font-size:14px}.foot{margin:10px 0}.pad{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:8px 0}.lamp{font-size:11.5px;min-height:clamp(77px,22vh,111px);padding:4px 1px;gap:2px}.lamp svg{width:27px;height:27px;margin:2px 0}.lamp:before{top:7px;right:7px}.pilot header{display:none}.pilot .row h1{font-size:22px;margin:0}.pilot .row{justify-content:flex-start}.pilot #hint{position:absolute;right:17px;top:21px;font-size:12px;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pilot #clearLights{min-height:40px;margin-top:8px;padding:8px}.pilot #msg:not(:empty)~#body #hint{position:static;max-width:100%;white-space:normal}nav{padding:5px}nav button{flex-direction:row;gap:7px;min-height:40px;font-size:13px}nav button svg{width:19px;height:19px}}
-.logo strong{font-size:18px}.logo b{font-size:15px}@media(max-width:375px){.logo b{display:none}}</style>
+.logo strong{font-size:18px}.logo b{font-size:15px}@media(max-width:375px){.logo b{display:none}}.locale{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;color:#c1cbd4}.locale select{width:auto;margin:0;min-width:128px;padding:8px 12px}.lamp span,nav button{overflow-wrap:anywhere}nav button{min-width:0}html[lang=de] nav button{font-size:11px}
+</style>
 <main><header><div class="logo"><svg viewBox="0 0 40 30"><path d="M1 23H9V7H20V23H31V7H39" stroke="#ffbf3d" stroke-width="4" fill="none"/></svg><strong>TerraCore <b>Control</b></strong></div><div id="badge">Offline</div></header>
 <div id="msg" role="status"></div><div id="body"></div><nav id="nav" hidden></nav></main>
 <script>
 const demoConfig={"schema":1,"active":0,"profiles":[{"name":"Volvo A60J - test","channels":[{"name":"Naped","reverse":false,"mode":2,"a":6,"b":5,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":50,"dead":5,"expo":30,"rampMs":300,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Skret","reverse":false,"mode":1,"a":1,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":50,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Pompa - OFF","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Wywrot","reverse":true,"mode":1,"a":4,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":35,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Swiatla","reverse":false,"mode":4,"a":7,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Robocze","reverse":false,"mode":4,"a":9,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Kogut","reverse":false,"mode":4,"a":10,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Awaryjne","reverse":false,"mode":4,"a":8,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":600,"incrementMs":2000},{"name":"Klakson","reverse":false,"mode":3,"a":13,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000}],"mixes":[{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0}]},{"name":"Unimog - test","channels":[{"name":"Naped","reverse":false,"mode":2,"a":6,"b":5,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":50,"dead":5,"expo":30,"rampMs":300,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Skret","reverse":false,"mode":1,"a":1,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":50,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Swiatla","reverse":false,"mode":4,"a":7,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Robocze","reverse":false,"mode":4,"a":9,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Kogut","reverse":false,"mode":4,"a":10,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Awaryjne","reverse":false,"mode":4,"a":8,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":600,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000}],"mixes":[{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0}]},{"name":"Profil 3","channels":[{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000}],"mixes":[{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0}]},{"name":"Profil 4","channels":[{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000}],"mixes":[{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0}]}]};
 const $=id=>document.getElementById(id),copy=o=>JSON.parse(JSON.stringify(o));
-const modes=['Wyłączony','Proporcjonalny','Dwa wejścia ±','Chwilowy','Włącz / wyłącz','Przód / tył','Przyrostowy','Pilot'];
-const keys=['Brak','LX','LY','RX','RY','LT','RT','A / ×','B / ○','X / □','Y / △','LB / L1','RB / R1','Góra','Dół','Lewo','Prawo','L3','R3'];
+// Polish source strings map to English and German. Profile data is never translated.
+const translations = {
+  "Wyłączony": ["Disabled", "Aus"],
+  "Proporcjonalny": ["Proportional", "Proportional"],
+  "Dwa wejścia ±": ["Dual input ±", "Zwei Eingänge ±"],
+  "Chwilowy": ["Momentary", "Taster"],
+  "Włącz / wyłącz": ["Toggle", "Ein / Aus"],
+  "Przód / tył": ["Forward / reverse", "Vor / zurück"],
+  "Przyrostowy": ["Incremental", "Schrittweise"],
+  "Pilot": ["Remote", "Bedienfeld"],
+  "Brak": ["None", "Keine"],
+  "Góra": ["Up", "Oben"],
+  "Dół": ["Down", "Unten"],
+  "Lewo": ["Left", "Links"],
+  "Prawo": ["Right", "Rechts"],
+  "Tryb": ["Mode", "Modus"],
+  "Wejście A": ["Input A", "Eingang A"],
+  "Wejście B": ["Input B", "Eingang B"],
+  "Maksimum µs": ["Maximum µs", "Maximum µs"],
+  "Skala %": ["Scale %", "Skalierung %"],
+  "Martwa strefa %": ["Dead zone %", "Totzone %"],
+  "Rampa ms": ["Ramp ms", "Rampe ms"],
+  "Miganie ms": ["Blink ms", "Blinken ms"],
+  "Przyrost ms": ["Increment ms", "Schrittzeit ms"],
+  "Nieprawidłowa odpowiedź odbiornika": ["Invalid receiver response", "Ungültige Antwort vom Empfänger"],
+  "Wymagany format RC20 v1 z 4 profilami.": ["RC20 v1 requires 4 profiles.", "RC20 v1 erfordert 4 Profile."],
+  "Profil ": ["Profile ", "Profil "],
+  "sprawdź nazwę (24 bajty) i liczbę kanałów.": ["check the name (24 bytes) and channel count.", "Namen (24 Byte) und Kanalzahl prüfen."],
+  "sprawdź nazwę i odwrócenie.": ["check the name and direction.", "Namen und Richtung prüfen."],
+  "pilot wymaga CH10–20 bez miksera oraz safe < max.": ["remote needs CH10–20 without a mixer and safe < max.", "Bedienfeld benötigt CH10–20 ohne Mischer und safe < max."],
+  " poza zakresem ": [" outside range ", " außerhalb des Bereichs "],
+  "sprawdź kolejność impulsów, failsafe i miganie.": ["check pulse order, failsafe and blink interval.", "Impulsreihenfolge, Failsafe und Blinkintervall prüfen."],
+  "sprawdź mikser ": ["check mixer ", "Mischer prüfen Nr. "],
+  "Lewy": ["Left", "Links"],
+  "Prawy": ["Right", "Rechts"],
+  "Pozycyjne": ["Position", "Standlicht"],
+  "Mijania": ["Low beam", "Abblendlicht"],
+  "Drogowe": ["High beam", "Fernlicht"],
+  "Przeciwmgłowe": ["Fog lights", "Nebellicht"],
+  "Robocze przód": ["Front work", "Arbeit vorne"],
+  "Robocze tył": ["Rear work", "Arbeit hinten"],
+  "Kogut": ["Beacon", "Rundumlicht"],
+  "Kabina": ["Cab", "Kabine"],
+  "Klakson": ["Horn", "Hupe"],
+  "Awaryjne": ["Hazards", "Warnblinker"],
+  "Gotowe": ["Done", "Fertig"],
+  "Zmień układ": ["Rearrange", "Anordnen"],
+  "Wyłącz cały pilot": ["All accessories off", "Zubehör ausschalten"],
+  "Przypisz wolne CH10–20": ["Assign unused CH10–20", "Freie CH10–20 zuweisen"],
+  "Przypisać wolne kanały w wybranym profilu? Sprawdź przewody. OFF = 1500 µs, ON = 2000 µs. Zmiany pozostaną lokalne do zastosowania i zapisu.": ["Assign unused channels in this profile? Check wiring. OFF = 1500 µs, ON = 2000 µs. Changes stay local until applied and saved.", "Freie Kanäle im Profil zuweisen? Verkabelung prüfen. AUS = 1500 µs, EIN = 2000 µs. Änderungen bleiben bis zum Übernehmen und Speichern lokal."],
+  "Przypisano ": ["Channels assigned: ", "Zugewiesene Kanäle: "],
+  " kanałów. Sprawdź je w zakładce Kanały, potem przejdź do Zapisu.": [". Review them in Channels, then open Save.", ". Unter Kanäle prüfen und Speichern öffnen."],
+  "Nie ma wolnych, nienazwanych kanałów.": ["No unused unnamed channels.", "Keine freien unbenannten Kanäle."],
+  "Tylko do modułów oświetlenia i dźwięku sterowanych impulsem RC. Po utracie Wi-Fi światła zachowują stan do rozbrojenia.": ["Only for RC pulse-controlled light and sound modules. If Wi-Fi drops, lights keep their state until disarming.", "Nur für Licht- und Soundmodule mit RC-Impulssteuerung. Bei WLAN-Ausfall bleibt der Lichtzustand bis zum Deaktivieren des Empfängers erhalten."],
+  "Symulacja bez połączenia z modelem": ["Simulation without a connected model", "Simulation ohne Modellverbindung"],
+  "Brak połączenia. Stan świateł nieznany.": ["Disconnected. Light status unknown.", "Verbindung getrennt. Lichtstatus unbekannt."],
+  "Pilot wymaga firmware RC20 v0.2.": ["Remote requires RC20 firmware v0.2.", "Bedienfeld erfordert RC20-Firmware v0.2."],
+  "Zastosuj i zapisz ustawienia.": ["Apply and save settings.", "Einstellungen übernehmen und speichern."],
+  "Przypisz kanały do pilota.": ["Assign channels to the remote.", "Kanäle für das Bedienfeld zuweisen."],
+  "Wymagany aktywny pad i uzbrojony odbiornik bez błędów.": ["Requires an active gamepad and an armed receiver without faults.", "Aktives Gamepad und fehlerfreier, scharf geschalteter Empfänger erforderlich."],
+  "Stan z ESP32 · profil ": ["ESP32 status · profile ", "ESP32-Status · Profil "],
+  "Brak potwierdzenia": ["No confirmation", "Keine Bestätigung"],
+  "Sprawdź stan odbiornika.": ["Check receiver status.", "Empfängerstatus prüfen."],
+  "Nie potwierdzono polecenia. Sprawdź stan pilota.": ["Command unconfirmed. Check remote status.", "Befehl unbestätigt. Bedienfeld prüfen."],
+  "Łączenie z 192.168.4.1…": ["Connecting to 192.168.4.1…", "Verbindung mit 192.168.4.1…"],
+  "Nie udało się połączyć. ": ["Connection failed. ", "Verbindung fehlgeschlagen. "],
+  "Kanały": ["Channels", "Kanäle"],
+  "Miksery": ["Mixers", "Mischer"],
+  "Zapis": ["Save", "Speichern"],
+  "Odbiornik": ["Receiver", "Empfänger"],
+  "Otwórz pilot": ["Open remote", "Bedienfeld öffnen"],
+  "Profil do edycji": ["Edit profile", "Profil bearbeiten"],
+  "Wybierz model": ["Select model", "Modell wählen"],
+  "Nazwa profilu": ["Profile name", "Profilname"],
+  "Zmiana profilu na telefonie wymaga wysłania i zapisu w odbiorniku.": ["Apply and save the selected profile on the receiver to switch models.", "Gewähltes Profil auf dem Empfänger übernehmen und speichern, um das Modell zu wechseln."],
+  "Wejścia pada": ["Gamepad inputs", "Gamepad-Eingänge"],
+  "Zamknij demo": ["Exit demo", "Demo beenden"],
+  "Rozłącz": ["Disconnect", "Trennen"],
+  "Kanały PWM": ["PWM channels", "PWM-Kanäle"],
+  "Failsafe 0 wyłącza impulsy. Wartość neutralną dobierz do osprzętu.": ["Failsafe 0 disables pulses. Set neutral to match your hardware.", "Failsafe 0 deaktiviert Impulse. Neutralwert an die Hardware anpassen."],
+  "Wolny": ["Unused", "Frei"],
+  "Nazwa kanału": ["Channel name", "Kanalname"],
+  "Pilot · ": ["Remote · ", "Bedienfeld · "],
+  " · używa tylko Failsafe (wył.) i Maksimum (wł.).": [" · uses only Failsafe (off) and Maximum (on).", " · nutzt nur Failsafe (aus) und Maximum (ein)."],
+  "Odwróć kierunek": ["Reverse direction", "Richtung umkehren"],
+  " · waga od −100 do 100%": [" · weight −100 to 100%", " · Gewichtung −100 bis 100 %"],
+  "Mikser ": ["Mixer ", "Mischer "],
+  "Źródło": ["Source", "Quelle"],
+  "Cel": ["Target", "Ziel"],
+  "Waga %": ["Weight %", "Gewichtung %"],
+  "Aktywny": ["Enabled", "Aktiv"],
+  "Konfiguracja": ["Settings", "Einstellungen"],
+  "Demo działa lokalnie. Eksportuj plik, aby zachować zmiany.": ["Demo runs locally. Export a file to keep changes.", "Die Demo läuft lokal. Änderungen als Datei exportieren."],
+  "Odłącz zasilanie napędu i pompy. Po zastosowaniu zmian wyjścia PWM zostaną wyłączone. Zapis do pamięci włączy impulsy failsafe.": ["Disconnect drive and pump power. Applying changes disables PWM outputs. Saving enables failsafe pulses.", "Antrieb und Pumpe vom Strom trennen. Übernehmen deaktiviert PWM-Ausgänge. Speichern aktiviert Failsafe-Impulse."],
+  "1. Zastosuj w ESP32": ["1. Apply to ESP32", "1. Auf ESP32 übernehmen"],
+  "2. Zapisz w pamięci": ["2. Save to memory", "2. Dauerhaft speichern"],
+  "Odczytaj ponownie": ["Reload", "Neu laden"],
+  "Odrzucić zmiany lokalne?": ["Discard local changes?", "Lokale Änderungen verwerfen?"],
+  "Kopia ustawień": ["Settings backup", "Sicherung"],
+  "Eksportuj JSON": ["Export JSON", "JSON exportieren"],
+  "Importuj JSON": ["Import JSON", "JSON importieren"],
+  "Zastąpić zmiany lokalne?": ["Replace local changes?", "Lokale Änderungen ersetzen?"],
+  "Plik wczytany na telefon.": ["File loaded locally.", "Datei lokal geladen."],
+  "Brak połączenia": ["Disconnected", "Getrennt"],
+  "Błąd I²C": ["I²C error", "I²C-Fehler"],
+  "Uzbrojony": ["Armed", "Scharf"],
+  "Rozbrojony": ["Disarmed", "Inaktiv"],
+  "Pad aktywny · ": ["Gamepad active · ", "Gamepad aktiv · "],
+  "Brak świeżych danych pada": ["No recent gamepad data", "Keine aktuellen Gamepad-Daten"],
+  "Oczekuje na zapis": ["Pending save", "Speichern ausstehend"],
+  "Pamięć zapisana": ["Saved", "Gespeichert"],
+  "Oczekiwanie na odbiornik": ["Waiting for receiver", "Warte auf Empfänger"],
+  "Wszystkie wejścia neutralne": ["All inputs neutral", "Alle Eingänge neutral"],
+  "Brak danych": ["No data", "Keine Daten"],
+  "Zmiany na telefonie": ["Local changes", "Lokale Änderungen"],
+  "Profil demonstracyjny": ["Demo profile", "Demoprofil"],
+  "Stan nieznany": ["Unknown status", "Status unbekannt"],
+  "Zmiany w RAM odbiornika": ["Changes in receiver RAM", "Änderungen im Empfänger-RAM"],
+  "Bez lokalnych zmian": ["No local changes", "Keine lokalen Änderungen"],
+  "Czy napęd i pompa są odłączone? ": ["Is power disconnected from the drive and pump? ", "Sind Antrieb und Pumpe vom Strom getrennt? "],
+  "Zapis włączy impulsy failsafe.": ["Saving enables failsafe pulses.", "Speichern aktiviert Failsafe-Impulse."],
+  "Zastosowanie wyłączy PWM.": ["Applying disables PWM.", "Übernehmen deaktiviert PWM."],
+  "Odbiornik zablokowany lub zajęty.": ["Receiver locked or busy.", "Empfänger gesperrt oder beschäftigt."],
+  "Konfiguracja zmieniona poza aplikacją. Odczytaj ją ponownie.": ["Configuration changed outside the app. Reload it.", "Konfiguration extern geändert. Neu laden."],
+  "Brak zmian do zapisu.": ["No changes to save.", "Keine Änderungen zu speichern."],
+  "Brak potwierdzenia.": ["No confirmation.", "Keine Bestätigung."],
+  "Nie potwierdzono operacji. Odczytaj ustawienia.": ["Operation unconfirmed. Reload settings.", "Vorgang unbestätigt. Einstellungen neu laden."],
+  "Zapisano w pamięci ESP32.": ["Saved to ESP32 memory.", "Auf dem ESP32 gespeichert."],
+  "Zastosowano w RAM. Zapisz w pamięci.": ["Applied in RAM. Save to memory.", "Im RAM übernommen. Dauerhaft speichern."],
+  " Sprawdź stan przed ponowną próbą.": [" Check status before retrying.", " Vor erneutem Versuch Status prüfen."],
+  "Konfiguracja przekracza 48 kB.": ["Configuration exceeds 48 kB.", "Konfiguration größer als 48 kB."],
+  "Nieznana wersja odbiornika": ["Unknown receiver version", "Unbekannte Empfängerversion"],
+  "Dotknij dwóch przycisków, aby zamienić je miejscami.": ["Tap two buttons to swap them.", "Zwei Tasten antippen, um sie zu tauschen."],
+  "Porzucić zmiany na telefonie?": ["Discard changes on this device?", "Änderungen auf diesem Gerät verwerfen?"],
+  "Symulacja · 20 kanałów · 4 profile": ["Simulation · 20 channels · 4 profiles", "Simulation · 20 Kanäle · 4 Profile"],
+  "Demo nie odczytuje pada.": ["Gamepad input is unavailable in demo mode.", "Keine Gamepad-Eingaben im Demomodus."],
+  "Połącz swój model": ["Connect your model", "Modell verbinden"],
+  "Wybierz sieć Wi-Fi ": ["Join the Wi-Fi network ", "Wähle das WLAN "],
+  " w telefonie. Pozostań w niej, nawet jeśli Android zgłosi brak internetu.": [" on your phone. Stay connected even if Android reports no internet access.", " auf deinem Gerät. Bleibe verbunden, auch wenn Android keinen Internetzugriff meldet."],
+  "Połącz z odbiornikiem": ["Connect to receiver", "Mit Empfänger verbinden"],
+  "Otwórz demo offline": ["Open offline demo", "Offline-Demo öffnen"],
+  "Telefon obsługuje światła i klakson. Do jazdy oraz uzbrajania modelu użyj pada.": ["Use the phone for lights and the horn. Use the gamepad to drive and arm the model.", "Licht und Hupe per Smartphone steuern. Zum Fahren und Scharfschalten das Gamepad verwenden."],
+  "Brak systemowego menedżera plików": ["System file manager unavailable", "Kein Dateimanager verfügbar"],
+  "Błąd odczytu lub zapisu pliku": ["File read or write error", "Fehler beim Lesen oder Schreiben"],
+  "Za duży plik": ["File too large", "Datei zu groß"],
+  "Nieznane polecenie": ["Unknown command", "Unbekannter Befehl"],
+  "Połącz telefon z Wi-Fi RC20-CONFIG.": ["Connect to RC20-CONFIG Wi-Fi.", "Mit WLAN RC20-CONFIG verbinden."],
+  "Konfiguracja przekracza 48 kB": ["Configuration exceeds 48 kB", "Konfiguration größer als 48 kB"],
+  " — sprawdź stan i ustawienia RC20": [" — check RC20 status and settings", " — RC20-Status und Einstellungen prüfen"],
+  "Do połączenia z odbiornikiem użyj aplikacji Android.": ["Use the Android app to connect to the receiver.", "Für die Verbindung mit dem Empfänger die Android-App verwenden."]
+};
+const supported=['pl','en','de'];
+let lang=(navigator.language||'pl').split('-')[0];
+if(!supported.includes(lang))lang='en';
+try{
+ const saved=localStorage.getItem('terracore.language');
+ if(supported.includes(saved))lang=saved;
+}catch(e){}
+function tr(key){
+ const values=translations[key];
+ return Array.isArray(values)&&lang!=='pl'?values[lang==='en'?0:1]:key;
+}
 const ranges={mode:[0,7],a:[0,18],b:[0,18],shift:[0,18],min:[900,2100],center:[900,2100],max:[900,2100],safe:[0,2100],scale:[0,100],dead:[0,50],expo:[0,100],rampMs:[0,10000],timerMs:[0,60000],blinkMs:[0,10000],incrementMs:[100,10000]};
-const desc={mode:'Tryb',a:'Wejście A',b:'Wejście B',shift:'Shift',min:'Minimum µs',center:'Neutral µs',max:'Maksimum µs',safe:'Failsafe µs',scale:'Skala %',dead:'Martwa strefa %',expo:'Expo %',rampMs:'Rampa ms',timerMs:'Timer ms',blinkMs:'Miganie ms',incrementMs:'Przyrost ms'};
+let modes,keys,desc,lightNames;
+function setLanguage(code){
+ lang=code;
+ document.documentElement.lang=lang;
+ modes=[tr('Wyłączony'),tr('Proporcjonalny'),tr('Dwa wejścia ±'),tr('Chwilowy'),tr('Włącz / wyłącz'),tr('Przód / tył'),tr('Przyrostowy'),tr('Pilot')];
+keys=[tr('Brak'),'LX','LY','RX','RY','LT','RT','A / ×','B / ○','X / □','Y / △','LB / L1','RB / R1',tr('Góra'),tr('Dół'),tr('Lewo'),tr('Prawo'),'L3','R3'];
+
+desc={mode:tr('Tryb'),a:tr('Wejście A'),b:tr('Wejście B'),shift:'Shift',min:'Minimum µs',center:'Neutral µs',max:tr('Maksimum µs'),safe:'Failsafe µs',scale:tr('Skala %'),dead:tr('Martwa strefa %'),expo:'Expo %',rampMs:tr('Rampa ms'),timerMs:'Timer ms',blinkMs:tr('Miganie ms'),incrementMs:tr('Przyrost ms')};
+lightNames=[tr('Lewy'),tr('Prawy'),tr('Pozycyjne'),tr('Mijania'),tr('Drogowe'),tr('Przeciwmgłowe'),tr('Robocze przód'),tr('Robocze tył'),tr('Kogut'),tr('Kabina'),tr('Klakson'),tr('Awaryjne')];
+}
+setLanguage(lang);
 let cfg=null,baseline=null,live=null,demo=false,busy=false,tab=0,id=0,callbacks={},generation=0,polling=false;
-function note(t){$('msg').textContent=t}
+function note(t){$('msg').textContent=tr(t)}
 function call(cmd,obj){return new Promise((ok,no)=>{const n=++id;callbacks[n]={ok,no};Receiver.call(n,cmd,JSON.stringify(obj||{}))})}
-function reply(n,ok,s){const cb=callbacks[n];delete callbacks[n];if(!cb)return;try{if(ok)cb.ok(JSON.parse(s));else cb.no(Error(s))}catch(e){cb.no(Error('Nieprawidłowa odpowiedź odbiornika'))}}
+function reply(n,ok,s){const cb=callbacks[n];delete callbacks[n];if(!cb)return;try{if(ok)cb.ok(JSON.parse(s));else cb.no(Error(tr(s).replace(' — sprawdź stan i ustawienia RC20',tr(' — sprawdź stan i ustawienia RC20'))))}catch(e){cb.no(Error(tr('Nieprawidłowa odpowiedź odbiornika')))}}
 function required(ok,msg){if(!ok)throw Error(msg)}
 function validate(c){
  const num=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b, name=n=>typeof n==='string'&&!n.includes('\0')&&new TextEncoder().encode(n).length<=24;
- required(c.schema===1&&num(c.active,0,3)&&Array.isArray(c.profiles)&&c.profiles.length===4,'Wymagany format RC20 v1 z 4 profilami.');
+ required(c.schema===1&&num(c.active,0,3)&&Array.isArray(c.profiles)&&c.profiles.length===4,tr('Wymagany format RC20 v1 z 4 profilami.'));
  c.profiles.forEach((p,i)=>{
- const t='Profil '+(i+1)+' · ';required(name(p.name)&&p.channels.length===20&&p.mixes.length===8,t+'sprawdź nazwę (24 bajty) i liczbę kanałów.');
- p.channels.forEach((x,j)=>{let l=t+'CH'+(j+1)+' · ';required(name(x.name)&&typeof x.reverse==='boolean',l+'sprawdź nazwę i odwrócenie.');
- if(x.mode===7)required(j>=9&&x.safe<x.max&&!p.mixes.some(m=>m.enabled&&(m.source===j||m.dest===j)),l+'pilot wymaga CH10–20 bez miksera oraz safe < max.');for(let k in ranges)required(num(x[k],...ranges[k]),l+desc[k]+' poza zakresem '+ranges[k].join('–'));
- required(x.min<x.center&&x.center<x.max&&(!x.safe||x.safe>=900)&&(!x.blinkMs||x.blinkMs>=200),l+'sprawdź kolejność impulsów, failsafe i miganie.')});
- p.mixes.forEach((x,j)=>required(typeof x.enabled==='boolean'&&num(x.source,0,19)&&num(x.dest,0,19)&&x.source!==x.dest&&num(x.weight,-100,100)&&num(x.shift,0,18),t+'sprawdź mikser '+(j+1)));
- });required(new TextEncoder().encode(JSON.stringify(c)).length<=48000,'Konfiguracja przekracza 48 kB.');return c
+ const t=tr('Profil ')+(i+1)+' · ';required(name(p.name)&&p.channels.length===20&&p.mixes.length===8,t+tr('sprawdź nazwę (24 bajty) i liczbę kanałów.'));
+ p.channels.forEach((x,j)=>{let l=t+'CH'+(j+1)+' · ';required(name(x.name)&&typeof x.reverse==='boolean',l+tr('sprawdź nazwę i odwrócenie.'));
+ if(x.mode===7)required(j>=9&&x.safe<x.max&&!p.mixes.some(m=>m.enabled&&(m.source===j||m.dest===j)),l+tr('pilot wymaga CH10–20 bez miksera oraz safe < max.'));for(let k in ranges)required(num(x[k],...ranges[k]),l+desc[k]+tr(' poza zakresem ')+ranges[k].join('–'));
+ required(x.min<x.center&&x.center<x.max&&(!x.safe||x.safe>=900)&&(!x.blinkMs||x.blinkMs>=200),l+tr('sprawdź kolejność impulsów, failsafe i miganie.'))});
+ p.mixes.forEach((x,j)=>required(typeof x.enabled==='boolean'&&num(x.source,0,19)&&num(x.dest,0,19)&&x.source!==x.dest&&num(x.weight,-100,100)&&num(x.shift,0,18),t+tr('sprawdź mikser ')+(j+1)));
+ });required(new TextEncoder().encode(JSON.stringify(c)).length<=48000,tr('Konfiguracja przekracza 48 kB.'));return c
 }
-function checked(s){required(['armed','dirty','fault','connected','fresh','pending','saving'].every(k=>typeof s[k]==='boolean')&&Array.isArray(s.pulses)&&s.pulses.length===20&&Array.isArray(s.inputs)&&s.inputs.length===19&&Number.isInteger(s.active)&&s.active>=0&&s.active<4,'Nieznana wersja odbiornika');return s}
+function checked(s){required(['armed','dirty','fault','connected','fresh','pending','saving'].every(k=>typeof s[k]==='boolean')&&Array.isArray(s.pulses)&&s.pulses.length===20&&Array.isArray(s.inputs)&&s.inputs.length===19&&Number.isInteger(s.active)&&s.active>=0&&s.active<4,tr('Nieznana wersja odbiornika'));return s}
 function equal(a,b){if(a===b)return true;if(!a||!b||typeof a!=='object'||typeof b!=='object')return false;return Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>equal(a[k],b[k]))}
 function changed(){return !equal(cfg,baseline)}
-const lightNames=['Lewy','Prawy','Pozycyjne','Mijania','Drogowe','Przeciwmgłowe','Robocze przód','Robocze tył','Kogut','Kabina','Klakson','Awaryjne'];
+
 const paths=[
 'M21 9H11V4L2 12l9 8v-5h10Z',
 'M3 9h10V4l9 8-9 8v-5H3Z',
@@ -88,7 +259,7 @@ const paths=[
 let order=[0,11,1,2,3,4,5,6,7,8,9,10],arrange=false,selected=-1,dm=0,hornTimer;
 try{let v=JSON.parse(Receiver.layout());if(Array.isArray(v)&&v.length===12&&new Set(v).size===12&&v.every(i=>Number.isInteger(i)&&i>=0&&i<12))order=v}catch(e){}
 function panel(body){
- const top=add(body,'div',null,'row');add(top,'h1','Pilot');let sort=add(top,'button',arrange?'Gotowe':'Zmień układ');icon(sort,arrange?11:8);sort.disabled=busy;
+ const top=add(body,'div',null,'row');add(top,'h1',tr('Pilot'));let sort=add(top,'button',arrange?tr('Gotowe'):tr('Zmień układ'));icon(sort,arrange?11:8);sort.disabled=busy;
  sort.onclick=()=>{arrange=!arrange;selected=-1;render()};
  add(body,'div',null,'sub').id='hint';
  const pad=add(body,'div',null,'pad');
@@ -100,26 +271,26 @@ function panel(body){
    if(selected<0)selected=i;else{let a=order.indexOf(selected),b=order.indexOf(i);[order[a],order[b]]=[order[b],order[a]];selected=-1;try{Receiver.storeLayout(JSON.stringify(order))}catch(e){}}
    render()}
  }
- add(body,'button','Wyłącz cały pilot','full').id='clearLights';icon($('clearLights'),9);$('clearLights').onclick=()=>command(12);
+ add(body,'button',tr('Wyłącz cały pilot'),'full').id='clearLights';icon($('clearLights'),9);$('clearLights').onclick=()=>command(12);
  if(!demo){
-  const setup=add(body,'button','Przypisz wolne CH10–20','full');setup.id='setupPilot';
+  const setup=add(body,'button',tr('Przypisz wolne CH10–20'),'full');setup.id='setupPilot';
   setup.onclick=()=>{
-   if(!confirm('Przypisać wolne kanały w wybranym profilu? Sprawdź przewody. OFF = 1500 µs, ON = 2000 µs. Zmiany pozostaną lokalne do zastosowania i zapisu.'))return;
+   if(!confirm(tr('Przypisać wolne kanały w wybranym profilu? Sprawdź przewody. OFF = 1500 µs, ON = 2000 µs. Zmiany pozostaną lokalne do zastosowania i zapisu.')))return;
    const prof=cfg.profiles[cfg.active];let n=0;
    for(let j=9;j<20;j++){
     if(prof.channels[j].mode!==0||prof.channels[j].name||prof.mixes.some(m=>m.enabled&&(m.source===j||m.dest===j)))continue;
     prof.channels[j]={...demoConfig.profiles[3].channels[j],name:lightNames[j-9],mode:7,safe:1500};n++;
    }
-   note(n?'Przypisano '+n+' kanałów. Sprawdź je w zakładce Kanały, potem przejdź do Zapisu.':'Nie ma wolnych, nienazwanych kanałów.');update()
+   note(n?tr('Przypisano ')+n+tr(' kanałów. Sprawdź je w zakładce Kanały, potem przejdź do Zapisu.'):tr('Nie ma wolnych, nienazwanych kanałów.'));update()
   };
-  add(body,'p','Tylko do modułów oświetlenia i dźwięku sterowanych impulsem RC. Po utracie Wi-Fi światła zachowują stan do rozbrojenia.','sub')
+  add(body,'p',tr('Tylko do modułów oświetlenia i dźwięku sterowanych impulsem RC. Po utracie Wi-Fi światła zachowują stan do rozbrojenia.'),'sub')
  }
 }
 function canSend(){return demo||!!(live&&live.panel===2&&live.armed&&live.fresh&&live.session&&!live.dirty&&!live.fault&&!live.pending&&!live.saving&&live.active===cfg.active&&!changed())}
 function drawPanel(){
  if(!$('hint'))return;
  const mask=demo?dm:live?.lights||0,allowed=demo?4095:live?.available||0;
- $('hint').textContent=arrange?'Dotknij dwóch przycisków, aby zamienić je miejscami.':demo?'Symulacja bez połączenia z modelem':!live?'Brak połączenia. Stan świateł nieznany.':live.panel!==2?'Pilot wymaga firmware RC20 v0.2.':changed()||live.dirty?'Zastosuj i zapisz ustawienia.':!allowed?'Przypisz kanały do pilota.':!canSend()?'Wymagany aktywny pad i uzbrojony odbiornik bez błędów.':'Stan z ESP32 · profil '+(live.active+1);
+ $('hint').textContent=arrange?tr('Dotknij dwóch przycisków, aby zamienić je miejscami.'):demo?tr('Symulacja bez połączenia z modelem'):!live?tr('Brak połączenia. Stan świateł nieznany.'):live.panel!==2?tr('Pilot wymaga firmware RC20 v0.2.'):changed()||live.dirty?tr('Zastosuj i zapisz ustawienia.'):!allowed?tr('Przypisz kanały do pilota.'):!canSend()?tr('Wymagany aktywny pad i uzbrojony odbiornik bez błędów.'):tr('Stan z ESP32 · profil ')+(live.active+1);
  for(let i of order){const a=$('light'+i);a.disabled=busy||(!arrange&&(!canSend()||!(allowed&(1<<i))));a.classList.toggle('lit',!!(mask&(1<<i)));a.classList.toggle('marked',arrange&&selected===i);a.setAttribute('aria-pressed',String(!!(mask&(1<<i))))}
  $('clearLights').disabled=busy||arrange||!canSend();if($('setupPilot'))$('setupPilot').disabled=busy||!live||live.panel!==2||live.armed||arrange;
 }
@@ -135,9 +306,9 @@ async function command(i){
  let s=live;busy=true;update();
  try{
   let q=await call('light',{key:i,on:i!==12&&(i===10||!(s.lights&(1<<i))),session:s.session,revision:s.revision,profile:s.active});
-  required(q.ok,'Brak potwierdzenia');live=checked(await call('state'));
-  required(live.session===s.session&&live.revision!==s.revision,'Sprawdź stan odbiornika.')
- }catch(e){live=null;note('Nie potwierdzono polecenia. Sprawdź stan pilota.')}finally{busy=false;update()}
+  required(q.ok,tr('Brak potwierdzenia'));live=checked(await call('state'));
+  required(live.session===s.session&&live.revision!==s.revision,tr('Sprawdź stan odbiornika.'))
+ }catch(e){live=null;note(tr('Nie potwierdzono polecenia. Sprawdź stan pilota.'))}finally{busy=false;update()}
 }
 
 const icons=[
@@ -159,7 +330,7 @@ function icon(el,n){el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" 
 function launch(){
  dm=0;arrange=false;selected=-1;generation++;cfg=baseline=live=null;demo=false;tab=0;$('badge').textContent='Offline';$('nav').hidden=true;note('');
  document.body.className='';$('badge').dataset.state='off';
- $('body').innerHTML=`<section class="hero"><svg class="scene" viewBox="0 0 400 205" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ $('body').innerHTML=`<label class="locale"><span>${['Język','Language','Sprache'][supported.indexOf(lang)]}</span><select id="language"><option value="pl">Polski</option><option value="en">English</option><option value="de">Deutsch</option></select></label><section class="hero"><svg class="scene" viewBox="0 0 400 205" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1b242e"/><stop offset="1" stop-color="#62636a"/></linearGradient>
 <linearGradient id="paint" x2=".22" y2="1"><stop stop-color="#ffdc67"/><stop offset=".6" stop-color="#ffb416"/><stop offset="1" stop-color="#cc7100"/></linearGradient>
@@ -201,16 +372,25 @@ function launch(){
 </g>
 <use href="#tyre" x="89" y="141"/><use href="#tyre" x="235" y="141"/><use href="#tyre" x="313" y="141"/>
 </svg>
-<div><h1>Połącz swój model</h1><p>Wybierz sieć Wi-Fi <b>RC20-CONFIG</b> w telefonie. Pozostań w niej, nawet jeśli Android zgłosi brak internetu.</p><button id="link" class="primary full">Połącz z odbiornikiem</button><button id="test" class="full">Otwórz demo offline</button></div></section><div class="foot">Telefon obsługuje światła i klakson. Do jazdy oraz uzbrajania modelu użyj pada.</div>`;
+<div><h1>${tr('Połącz swój model')}</h1><p>${tr('Wybierz sieć Wi-Fi ')}<b>RC20-CONFIG</b>${tr(' w telefonie. Pozostań w niej, nawet jeśli Android zgłosi brak internetu.')}</p><button id="link" class="primary full">${tr('Połącz z odbiornikiem')}</button><button id="test" class="full">${tr('Otwórz demo offline')}</button></div></section><div class="foot">${tr('Telefon obsługuje światła i klakson. Do jazdy oraz uzbrajania modelu użyj pada.')}</div>`;
+ const selector=$('language');
+ selector.value=lang;
+ selector.onchange=()=>{
+  if(busy){selector.value=lang;return}
+  setLanguage(selector.value);
+  try{localStorage.setItem('terracore.language',lang)}catch(e){}
+  launch();
+  $('language').focus({preventScroll:true});
+ };
  icon($('link'),5);icon($('test'),6);icon(document.querySelector('.foot'),7);
- $('link').onclick=()=>start(false);$('test').onclick=()=>start(true)
+ $('link').onclick=()=>typeof Receiver==='undefined'?note(tr('Do połączenia z odbiornikiem użyj aplikacji Android.')):start(false);$('test').onclick=()=>start(true)
 }
 async function start(d){
- if(busy)return;busy=true;note(d?'':'Łączenie z 192.168.4.1…');
+ if(busy)return;busy=true;note(d?'':tr('Łączenie z 192.168.4.1…'));
  try{demo=d;live=d?null:checked(await call('state'));cfg=validate(d?copy(demoConfig):await call('read'));baseline=copy(cfg);note('');render()}
- catch(e){launch();note('Nie udało się połączyć. '+e.message)}finally{busy=false;update()}
+ catch(e){launch();note(tr('Nie udało się połączyć. ')+e.message)}finally{busy=false;update()}
 }
-function backPanel(){if(busy)return true;let open=document.querySelector('details[open]');if(open){open.open=false;return true}if(!cfg)return false;if(tab){tab=0;render()}else if(!changed()||confirm('Porzucić zmiany na telefonie?'))launch();return true}
+function backPanel(){if(busy)return true;let open=document.querySelector('details[open]');if(open){open.open=false;return true}if(!cfg)return false;if(tab){tab=0;render()}else if(!changed()||confirm(tr('Porzucić zmiany na telefonie?')))launch();return true}
 function add(parent,type,text,cls){let a=document.createElement(type);if(text!=null)a.textContent=text;if(cls)a.className=cls;parent.append(a);return a}
 function edit(parent,obj,k,label,choices,fn){
  let box=add(parent,'label',label),a=add(box,choices?'select':'input');let bool=typeof obj[k]==='boolean';
@@ -223,59 +403,59 @@ function edit(parent,obj,k,label,choices,fn){
 }
 function render(){document.body.className=tab===4?'pilot':'';
  let body=$('body'),nav=$('nav');nav.hidden=false;nav.replaceChildren();body.replaceChildren();
- ['Status','Kanały','Miksery','Zapis','Pilot'].forEach((t,i)=>{let a=add(nav,'button',t,tab===i?'sel':'');icon(a,i);a.onclick=()=>{if(!busy){tab=i;render();window.scrollTo(0,0)}}});
+ ['Status',tr('Kanały'),tr('Miksery'),tr('Zapis'),tr('Pilot')].forEach((t,i)=>{let a=add(nav,'button',t,tab===i?'sel':'');icon(a,i);a.onclick=()=>{if(!busy){tab=i;render();window.scrollTo(0,0)}}});
  const p=cfg.profiles[cfg.active];
  if(tab===0){
- add(body,'h1','Odbiornik');let summary=add(body,'section',null,'overview');let model=add(summary,'h2',p.name);let card=add(summary,'div',null,'card');add(card,'div').id='data';let openPilot=add(summary,'button','Otwórz pilot','full');icon(openPilot,8);openPilot.onclick=()=>{if(!busy){tab=4;render();window.scrollTo(0,0)}};
- add(body,'h2','Profil do edycji');let select=edit(body,cfg,'active','Wybierz model',cfg.profiles.map((v,i)=>(i+1)+' · '+v.name),render);
- edit(body,p,'name','Nazwa profilu',null,()=>{model.textContent=p.name;select.selectedOptions[0].textContent=(cfg.active+1)+' · '+p.name});
- add(body,'p','Zmiana profilu na telefonie wymaga wysłania i zapisu w odbiorniku.','sub');
- add(body,'h2','Wejścia pada');add(body,'div',null,'card').id='inputs';
- add(body,'button',demo?'Zamknij demo':'Rozłącz','full').onclick=backPanel
+ add(body,'h1',tr('Odbiornik'));let summary=add(body,'section',null,'overview');let model=add(summary,'h2',p.name);let card=add(summary,'div',null,'card');add(card,'div').id='data';let openPilot=add(summary,'button',tr('Otwórz pilot'),'full');icon(openPilot,8);openPilot.onclick=()=>{if(!busy){tab=4;render();window.scrollTo(0,0)}};
+ add(body,'h2',tr('Profil do edycji'));let select=edit(body,cfg,'active',tr('Wybierz model'),cfg.profiles.map((v,i)=>(i+1)+' · '+v.name),render);
+ edit(body,p,'name',tr('Nazwa profilu'),null,()=>{model.textContent=p.name;select.selectedOptions[0].textContent=(cfg.active+1)+' · '+p.name});
+ add(body,'p',tr('Zmiana profilu na telefonie wymaga wysłania i zapisu w odbiorniku.'),'sub');
+ add(body,'h2',tr('Wejścia pada'));add(body,'div',null,'card').id='inputs';
+ add(body,'button',demo?tr('Zamknij demo'):tr('Rozłącz'),'full').onclick=backPanel
  }else if(tab===1){
- add(body,'h1','Kanały PWM');add(body,'p',p.name+' · 50 Hz');add(body,'div','Failsafe 0 wyłącza impulsy. Wartość neutralną dobierz do osprzętu.','sub');
+ add(body,'h1',tr('Kanały PWM'));add(body,'p',p.name+' · 50 Hz');add(body,'div',tr('Failsafe 0 wyłącza impulsy. Wartość neutralną dobierz do osprzętu.'),'sub');
  p.channels.forEach((x,i)=>{
- let d=add(body,'details'),s=add(d,'summary');add(s,'div','CH'+(i+1),'num');let title=add(s,'span',x.name||'Wolny');add(s,'em').id='v'+i;add(add(d,'div',null,'track'),'i').id='bar'+i;
+ let d=add(body,'details'),s=add(d,'summary');add(s,'div','CH'+(i+1),'num');let title=add(s,'span',x.name||tr('Wolny'));add(s,'em').id='v'+i;add(add(d,'div',null,'track'),'i').id='bar'+i;
  d.ontoggle=()=>{if(!d.open||d.querySelector('label'))return;
- edit(d,x,'name','Nazwa kanału',null,()=>title.textContent=x.name||'Wolny');if(i>=9)add(d,'p','Pilot · '+lightNames[i-9]+' · używa tylko Failsafe (wył.) i Maksimum (wł.).','sub');let g=add(d,'div',null,'grid');for(let k in ranges)edit(g,x,k,desc[k],k==='mode'?(i>=9?modes:modes.slice(0,7)):['a','b','shift'].includes(k)?keys:null);edit(g,x,'reverse','Odwróć kierunek')}
+ edit(d,x,'name',tr('Nazwa kanału'),null,()=>title.textContent=x.name||tr('Wolny'));if(i>=9)add(d,'p',tr('Pilot · ')+lightNames[i-9]+tr(' · używa tylko Failsafe (wył.) i Maksimum (wł.).'),'sub');let g=add(d,'div',null,'grid');for(let k in ranges)edit(g,x,k,desc[k],k==='mode'?(i>=9?modes:modes.slice(0,7)):['a','b','shift'].includes(k)?keys:null);edit(g,x,'reverse',tr('Odwróć kierunek'))}
  })
  }else if(tab===2){
- add(body,'h1','Miksery');add(body,'p',p.name+' · waga od −100 do 100%');let ch=p.channels.map((x,i)=>'CH'+(i+1)+' '+x.name);
- p.mixes.forEach((m,i)=>{let d=add(body,'details'),s=add(d,'summary');add(s,'span','Mikser '+(i+1));let info=add(s,'em');let summary=()=>info.textContent=m.enabled?'CH'+(m.source+1)+' → CH'+(m.dest+1):'Wyłączony';summary();
- let g=add(d,'div',null,'grid');edit(g,m,'source','Źródło',ch,summary);edit(g,m,'dest','Cel',ch,summary);edit(g,m,'weight','Waga %');edit(g,m,'shift','Shift',keys);edit(g,m,'enabled','Aktywny',null,summary)})
+ add(body,'h1',tr('Miksery'));add(body,'p',p.name+tr(' · waga od −100 do 100%'));let ch=p.channels.map((x,i)=>'CH'+(i+1)+' '+x.name);
+ p.mixes.forEach((m,i)=>{let d=add(body,'details'),s=add(d,'summary');add(s,'span',tr('Mikser ')+(i+1));let info=add(s,'em');let summary=()=>info.textContent=m.enabled?'CH'+(m.source+1)+' → CH'+(m.dest+1):tr('Wyłączony');summary();
+ let g=add(d,'div',null,'grid');edit(g,m,'source',tr('Źródło'),ch,summary);edit(g,m,'dest',tr('Cel'),ch,summary);edit(g,m,'weight',tr('Waga %'));edit(g,m,'shift','Shift',keys);edit(g,m,'enabled',tr('Aktywny'),null,summary)})
  }else{
- if(tab===4){panel(body);update();return}add(body,'h1','Konfiguracja');add(body,'div',null,'card').id='work';
- add(body,'p',demo?'Demo działa lokalnie. Eksportuj plik, aby zachować zmiany.':'Odłącz zasilanie napędu i pompy. Po zastosowaniu zmian wyjścia PWM zostaną wyłączone. Zapis do pamięci włączy impulsy failsafe.');
+ if(tab===4){panel(body);update();return}add(body,'h1',tr('Konfiguracja'));add(body,'div',null,'card').id='work';
+ add(body,'p',demo?tr('Demo działa lokalnie. Eksportuj plik, aby zachować zmiany.'):tr('Odłącz zasilanie napędu i pompy. Po zastosowaniu zmian wyjścia PWM zostaną wyłączone. Zapis do pamięci włączy impulsy failsafe.'));
  let btn=(id,t,fn,cls='')=>{let a=add(body,'button',t,'full '+cls);a.id=id;if(id==='export')icon(a,12);if(id==='import')icon(a,13);a.onclick=fn};
- if(!demo){btn('apply','1. Zastosuj w ESP32',()=>write(false),'primary');btn('save','2. Zapisz w pamięci',()=>write(true));btn('reload','Odczytaj ponownie',()=>{if(!busy&&(!changed()||confirm('Odrzucić zmiany lokalne?')))start(false)})}
- add(body,'h2','Kopia ustawień');btn('export','Eksportuj JSON',()=>{try{Receiver.files(JSON.stringify(validate(cfg)))}catch(e){note(e.message)}});btn('import','Importuj JSON',()=>Receiver.files(''))
+ if(!demo){btn('apply',tr('1. Zastosuj w ESP32'),()=>write(false),'primary');btn('save',tr('2. Zapisz w pamięci'),()=>write(true));btn('reload',tr('Odczytaj ponownie'),()=>{if(!busy&&(!changed()||confirm(tr('Odrzucić zmiany lokalne?'))))start(false)})}
+ add(body,'h2',tr('Kopia ustawień'));btn('export',tr('Eksportuj JSON'),()=>{try{Receiver.files(JSON.stringify(validate(cfg)))}catch(e){note(e.message)}});btn('import',tr('Importuj JSON'),()=>Receiver.files(''))
  }
  update()
 }
-function importFile(s){try{if(!cfg||busy)return;let next=validate(JSON.parse(s));if(changed()&&!confirm('Zastąpić zmiany lokalne?'))return;cfg=next;render();note('Plik wczytany na telefon.')}catch(e){note(e.message)}}
+function importFile(s){try{if(!cfg||busy)return;let next=validate(JSON.parse(s));if(changed()&&!confirm(tr('Zastąpić zmiany lokalne?')))return;cfg=next;render();note(tr('Plik wczytany na telefon.'))}catch(e){note(e.message)}}
 function update(){
  if(!cfg)return;
  if(tab===4)drawPanel();
- let s=live;$('badge').dataset.state=demo?'demo':!s||s.fault||s.armed?'alert':'ready';$('badge').textContent=demo?'DEMO · offline':!s?'Brak połączenia':s.fault?'Błąd I²C':s.armed?'Uzbrojony':'Rozbrojony';
- if($('data'))$('data').textContent=demo?'Symulacja · 20 kanałów · 4 profile':s?'Profil '+(s.active+1)+' · '+(s.fresh?'Pad aktywny · '+s.age+' ms':'Brak świeżych danych pada')+' · '+(s.dirty?'Oczekuje na zapis':'Pamięć zapisana'):'Oczekiwanie na odbiornik';
- if($('inputs'))$('inputs').textContent=demo?'Demo nie odczytuje pada.':s&&s.fresh?s.inputs.map((v,i)=>i&&Math.abs(v)>.05?keys[i]+' '+Number(v).toFixed(2):'').filter(Boolean).join(' · ')||'Wszystkie wejścia neutralne':'Brak danych';
+ let s=live;$('badge').dataset.state=demo?'demo':!s||s.fault||s.armed?'alert':'ready';$('badge').textContent=demo?'DEMO · offline':!s?tr('Brak połączenia'):s.fault?tr('Błąd I²C'):s.armed?tr('Uzbrojony'):tr('Rozbrojony');
+ if($('data'))$('data').textContent=demo?tr('Symulacja · 20 kanałów · 4 profile'):s?tr('Profil ')+(s.active+1)+' · '+(s.fresh?tr('Pad aktywny · ')+s.age+' ms':tr('Brak świeżych danych pada'))+' · '+(s.dirty?tr('Oczekuje na zapis'):tr('Pamięć zapisana')):tr('Oczekiwanie na odbiornik');
+ if($('inputs'))$('inputs').textContent=demo?tr('Demo nie odczytuje pada.'):s&&s.fresh?s.inputs.map((v,i)=>i&&Math.abs(v)>.05?keys[i]+' '+Number(v).toFixed(2):'').filter(Boolean).join(' · ')||tr('Wszystkie wejścia neutralne'):tr('Brak danych');
  if(tab===1)cfg.profiles[cfg.active].channels.forEach((x,i)=>{let v=demo?(x.mode?x.safe:0):s&&cfg.active===s.active?s.pulses[i]:null;$('v'+i).textContent=v===null?'—':v?v+' µs':'OFF';$('bar'+i).style.width=Math.max(0,Math.min(100,(v-900)/12))+'%'});
- if($('work'))$('work').textContent=cfg.profiles[cfg.active].name+' · '+(changed()?'Zmiany na telefonie':demo?'Profil demonstracyjny':!s?'Stan nieznany':s.dirty?'Zmiany w RAM odbiornika':'Bez lokalnych zmian');
+ if($('work'))$('work').textContent=cfg.profiles[cfg.active].name+' · '+(changed()?tr('Zmiany na telefonie'):demo?tr('Profil demonstracyjny'):!s?tr('Stan nieznany'):s.dirty?tr('Zmiany w RAM odbiornika'):tr('Bez lokalnych zmian'));
  if($('apply')){let block=busy||!s||s.armed||s.fault||s.saving||s.pending;$('apply').disabled=block||!changed();$('save').disabled=block||changed()||!s.dirty;$('reload').disabled=busy}
 }
 async function write(save){
  if(busy||demo||!cfg)return;
  try{
- validate(cfg);if(!confirm('Czy napęd i pompa są odłączone? '+(save?'Zapis włączy impulsy failsafe.':'Zastosowanie wyłączy PWM.')))return;
+ validate(cfg);if(!confirm(tr('Czy napęd i pompa są odłączone? ')+(save?tr('Zapis włączy impulsy failsafe.'):tr('Zastosowanie wyłączy PWM.'))))return;
  busy=true;update();const target=copy(cfg);
- const check=async()=>{let s=checked(await call('state'));required(!s.armed&&!s.fault&&!s.pending&&!s.saving,'Odbiornik zablokowany lub zajęty.');return s};
- await check();required(equal(await call('read'),baseline),'Konfiguracja zmieniona poza aplikacją. Odczytaj ją ponownie.');
- let before=await check();required(!save||before.dirty,'Brak zmian do zapisu.');
- let result=await call(save?'save':'apply',save?{}:target);required(save?result.saved:result.queued,'Brak potwierdzenia.');
+ const check=async()=>{let s=checked(await call('state'));required(!s.armed&&!s.fault&&!s.pending&&!s.saving,tr('Odbiornik zablokowany lub zajęty.'));return s};
+ await check();required(equal(await call('read'),baseline),tr('Konfiguracja zmieniona poza aplikacją. Odczytaj ją ponownie.'));
+ let before=await check();required(!save||before.dirty,tr('Brak zmian do zapisu.'));
+ let result=await call(save?'save':'apply',save?{}:target);required(save?result.saved:result.queued,tr('Brak potwierdzenia.'));
  for(let i=0;i<8;i++){await new Promise(r=>setTimeout(r,200));live=checked(await call('state'));if(!live.pending&&!live.saving&&live.dirty!==save)break}
- required(!live.pending&&!live.saving&&live.dirty!==save&&live.active===target.active&&equal(await call('read'),target),'Nie potwierdzono operacji. Odczytaj ustawienia.');
- baseline=target;note(save?'Zapisano w pamięci ESP32.':'Zastosowano w RAM. Zapisz w pamięci.')
- }catch(e){note(e.message+' Sprawdź stan przed ponowną próbą.')}finally{busy=false;update()}
+ required(!live.pending&&!live.saving&&live.dirty!==save&&live.active===target.active&&equal(await call('read'),target),tr('Nie potwierdzono operacji. Odczytaj ustawienia.'));
+ baseline=target;note(save?tr('Zapisano w pamięci ESP32.'):tr('Zastosowano w RAM. Zapisz w pamięci.'))
+ }catch(e){note(e.message+tr(' Sprawdź stan przed ponowną próbą.'))}finally{busy=false;update()}
 }
 setInterval(async()=>{if(!cfg||demo||busy||polling||document.hidden)return;let g=generation;polling=true;
  try{let s=checked(await call('state'));if(g===generation&&!busy)live=s}catch(e){if(g===generation&&!busy)live=null}finally{polling=false;update()}},850);

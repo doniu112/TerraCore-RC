@@ -2,8 +2,20 @@ from playwright.sync_api import sync_playwright
 from pathlib import Path
 with sync_playwright() as pw:
  b=pw.chromium.launch(args=['--no-sandbox'])
- p=b.new_page(viewport={'width':360,'height':760});p.on('pageerror',lambda e: print('ERROR',e));p.on('dialog',lambda d:d.accept())
+ p=b.new_page(locale='pl-PL',viewport={'width':360,'height':760});p.on('pageerror',lambda e: print('ERROR',e));p.on('dialog',lambda d:d.accept())
  p.goto(Path('app/src/main/assets/index.html').resolve().as_uri())
+ for code,title,horn in [('en','Connect your model','Horn'),('de','Modell verbinden','Hupe'),('pl','Połącz swój model','Klakson')]:
+  p.select_option('#language',code)
+  p.reload()
+  assert p.inner_text('h1')==title and p.locator('html').get_attribute('lang')==code
+  p.click('#test')
+  for i in range(1,6):
+   p.click(f'nav button:nth-child({i})')
+   if i in (2,3):p.locator('summary').last.click()
+   assert p.evaluate("!changed() && document.body.scrollWidth<=360")
+  assert horn in p.inner_text('#light10')
+  p.click('#light10')
+  p.reload()
  p.click('#test');p.click('nav button:nth-child(2)');assert p.locator('details').count()==20
  p.locator('summary').first.click();p.locator('details input').first.fill('Test')
  assert p.evaluate("changed() && validate(cfg).profiles[0].channels[0].name==='Test'")

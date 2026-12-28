@@ -4,7 +4,7 @@
 
 [Polski](docs/quick-start.pl.md) · [Android](android/README.pl.md) · [Wiring and firmware](firmware/README.pl.md) · [Default profiles](firmware/configs/rx20-default.json)
 
-Drive and steer with a Bluetooth gamepad. Use your phone to configure channel mixing, switch on work lights or sound the horn. The phone connects directly to the ESP32 over Wi-Fi. You can try the Polish-language interface offline before wiring a model.
+Drive and steer with a Bluetooth gamepad. Use your phone to configure channel mixing, switch on work lights or sound the horn. The phone connects directly to the ESP32 over Wi-Fi. You can try the interface in Polish, English or German offline before wiring a model.
 
 ![TerraCore Control in offline demo mode showing the connection screen and accessory panel](docs/images/terracore-control.png)
 
@@ -13,16 +13,28 @@ Drive and steer with a Bluetooth gamepad. Use your phone to configure channel mi
 | Component | Role |
 | --- | --- |
 | [TerraCore RX20](firmware/) · 0.2 | Reads gamepad input through Bluepad32 and generates 20 RC signals at 50 Hz using two PCA9685 boards. |
-| [TerraCore Control](android/) · 0.4.0 | Edits four vehicle profiles with up to eight mixers each. Imports and exports JSON and controls accessories on CH10–20. |
+| [TerraCore Control](android/) · 0.5.0 | Edits four vehicle profiles with up to eight mixers each. Imports and exports JSON and controls accessories on CH10–20. |
 | Onboard web interface | Configures the receiver from a browser at `http://192.168.4.1` on its local network. |
 
 The accessory panel has 12 buttons on 11 channels. Hazard lights use both indicators. The phone cannot arm the receiver or drive the vehicle. Live accessories require an armed receiver and a connected gamepad. A Wi-Fi disconnect can leave lights on.
 
 ## Try it without hardware
 
-1. Open [![Launch Demo](https://img.shields.io/badge/▶_Launch_Interactive_Demo-FFB800?style=for-the-badge&logoColor=black)](https://doniu112.github.io/TerraCore-RC/android/app/src/main/assets/index.html) locally in a browser after downloading the repository, or install a test APK on Android 8 or later.
-2. Select **Otwórz demo offline**, then **Pilot**. Tap **Zmień układ** and select two buttons to swap them.
-3. Explore **Kanały** (channels) and **Miksery** (mixers). Demo changes stay in the current session unless exported.
+[![Launch Demo](https://img.shields.io/badge/▶_Launch_Interactive_Demo-FFB800?style=for-the-badge&logoColor=black)](https://doniu112.github.io/TerraCore-RC/android/app/src/main/assets/index.html)
+
+Choose **Polski**, **English** or **Deutsch** on the welcome screen. The panel starts in your device language, falling back to English. It remembers your selection when local storage is available. Profile and channel names stay as entered. The receiver’s built-in configuration page is still in Polish.
+
+| Language | Start demo | Open accessories | Swap two buttons |
+| --- | --- | --- | --- |
+| Polski | Otwórz demo offline | Pilot | Zmień układ |
+| English | Open offline demo | Remote | Rearrange |
+| Deutsch | Offline-Demo öffnen | Bedienfeld | Anordnen |
+
+**English** — To try the demo locally, download the repository and open `android/app/src/main/assets/index.html` in a browser. Use the Android app for a real receiver. Disconnect drive and pump power before configuration.
+
+**Deutsch** — Lade das Repository herunter und öffne `android/app/src/main/assets/index.html` im Browser. Für einen echten Empfänger benötigst du die Android-App. Trenne Antrieb und Pumpe vor der Konfiguration vom Strom.
+
+**Polski** — Pobierz repozytorium i otwórz `android/app/src/main/assets/index.html` w przeglądarce. Do połączenia z odbiornikiem użyj aplikacji na Androida. Przed konfiguracją odłącz zasilanie napędu i pompy.
 
 ## Build and bench test
 
