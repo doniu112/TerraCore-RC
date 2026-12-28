@@ -1,0 +1,283 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>TerraCore Control</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101923;color:#ecf2f8;font:15px/1.45 system-ui,sans-serif;color-scheme:dark;--a:#65e6c6;--b:#1c2a39;--m:#a6b8ca}
+main{max-width:680px;margin:auto;padding:20px 17px 100px}header,.row,summary,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:20px}strong{font-size:21px;letter-spacing:-.7px}b{color:var(--a)}small,label,p{color:var(--m)}small{font-size:12px}
+h1{font-size:29px;line-height:1.15;letter-spacing:-1px;margin:12px 0}h2{font-size:17px;margin:22px 0 10px}
+button,input,select{font:inherit;border:0;border-radius:12px;padding:12px;min-height:45px;color:inherit;background:#263a4d;min-width:0}button{font-weight:600;cursor:pointer}
+.primary{background:var(--a);color:#08241f}.full{width:100%;margin-top:10px}button:disabled{opacity:.42}
+#badge{font-size:12px;color:#ffcc83;background:#352d27;padding:6px 11px;border-radius:20px}#msg{color:#ffcf90;font-size:14px;overflow-wrap:anywhere;margin:12px 0}
+.card,details{padding:14px;border:1px solid #2b3c4d;background:var(--b);border-radius:16px;margin:9px 0}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'＋';color:var(--m)}details[open] summary:after{content:'−'}
+summary span{flex:1;overflow-wrap:anywhere}summary em{font-size:13px;font-style:normal;color:var(--a);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:13px 0}label{display:block;font-size:13px}
+input,select{width:100%;display:block;background:#101923;color:#f1f5fa;margin-top:5px;font-size:15px}input[type=checkbox]{width:25px;min-height:25px;accent-color:var(--a)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#142230;border-top:1px solid #263a4d;padding:9px 11px;gap:4px}nav button{font-size:13px;background:none;color:var(--m);flex:1;padding:8px 2px}nav button.sel{background:#1b3d3f;color:var(--a)}
+.track{background:#304155;position:relative;height:5px;margin:12px 0 0;border-radius:4px}.track i{display:block;height:100%;border-radius:4px;background:var(--a)}
+.hero{margin:45px 0 30px;background:linear-gradient(135deg,#20394b,#182937);border-radius:22px;padding:26px 20px}
+.logo{display:flex;gap:10px;align-items:center}.logo svg{width:32px}#data{font-size:13px;line-height:1.8}
+[hidden]{display:none!important}.sub{color:var(--m);font-size:13px}.num{font-weight:600;color:#a6b8ca;font-size:12px}#body{overflow-wrap:anywhere}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.lamp{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:8px 1px;min-height:89px;background:#1c2a39;border:1px solid #36485a;font-size:clamp(11px,3.2vw,15px)}
+.lamp svg{width:29px;height:29px;color:#bed3e7}.lamp small{font-size:10px;font-weight:400}.lamp.lit{background:#163e39;border-color:#65e6c6;color:#85ffda}.lamp.lit svg{color:inherit}.lamp.lit small{color:inherit}
+#light11.lit{background:#592727;color:#ffb1a6;border-color:#ff8a7a}.lamp.marked{outline:2px solid #efb75c}nav button{font-size:12px}nav{gap:0}#hint{min-height:24px}
+@media(orientation:landscape) and (min-width:600px){.pad{grid-template-columns:repeat(6,minmax(0,1fr))}.lamp{font-size:11px}}
+:root{--bg:#101215;--surface:#1b1e23;--a:#ffbf3d;--m:#abb1bb;--edge:#30343b}
+body{background:var(--bg);color:#f5f6f7;font:15px/1.45 system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{padding:18px 17px 95px;max-width:680px}header{margin-bottom:18px}.logo{gap:9px}.logo svg{width:26px}.logo strong{font-weight:900;letter-spacing:-.7px;font-size:21px;font-style:italic}.logo b{font-weight:500;letter-spacing:0;font-size:18px;color:#c3c6cd;font-style:normal}
+#badge{display:flex;align-items:center;gap:7px;background:#22262c;color:#c0c6d0;padding:6px 11px;font-size:12px;font-weight:600}#badge:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}#badge[data-state=demo]{color:#ffca60;background:#332a1b}#badge[data-state=ready]{color:#75dfb1;background:#16332b}#badge[data-state=alert]{color:#ff9087;background:#401f24}
+h1{font-size:29px;font-weight:720;letter-spacing:-1px;margin:6px 0 10px}h2{font-size:17px;font-weight:650;letter-spacing:-.3px}p{margin:10px 0 16px}button{background:#24282e;border:1px solid #373b43;border-radius:13px;font-size:14px;min-height:48px;transition:background .16s,transform .12s,color .16s}button:active:not(:disabled){transform:scale(.966)}button.primary{color:#1b150b;border-color:#ffc651;background:#ffc043;font-weight:740}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:1px}
+.hero{margin:0;padding:0;background:transparent}.scene{width:100%;display:block;border-radius:19px;margin:26px 0 24px}.hero h1{font-size:32px}.hero p{line-height:1.55}.full{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px}.full svg,.row button svg{width:20px;height:20px}.hero .full{font-size:16px;min-height:55px}.foot{display:flex;gap:12px;margin:22px 4px;line-height:1.55;font-size:13px;color:var(--m)}.foot svg{flex:none;width:24px;height:24px}
+#msg:empty{display:none}#msg:not(:empty){border-radius:12px;padding:12px;background:#302818}
+.card,details{background:var(--surface);border-color:var(--edge);border-radius:15px}details[open]{border-color:#957235}summary{min-height:25px}summary span{font-weight:600}summary:after{font-size:18px;line-height:1}.num{font-size:11px;background:#2c3036;border-radius:6px;padding:5px 7px;letter-spacing:.3px;color:#d4d7dc}summary em{font-style:normal;color:var(--a);font-weight:600}.track{background:#363b42;height:4px}.track i{background:var(--a);transition:width .2s}.grid{gap:13px 10px}label{margin-top:11px}.grid label{margin:0}input,select{border:1px solid #383e46;background:#181b20;border-radius:10px;font-size:16px;padding:11px}details input,details select{background:#101216}
+nav{background:#191c20;border-color:#33373c;padding:8px 6px 9px;justify-content:center;gap:1px}nav button{max-width:133px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;font-weight:550;font-size:11.5px;border:none;padding:4px 0;color:#a6acb6}nav button svg{width:22px;height:22px}nav button.sel{background:#342c1e;color:#ffc456}
+#body>.row button{min-height:40px;padding:8px 12px;display:flex;align-items:center;gap:7px;font-size:13px}.row button svg{width:16px;height:16px}
+.pad{gap:9px;margin:15px 0 2px}.lamp{position:relative;background:linear-gradient(150deg,#282c32,#1d2025);border:1px solid #373b42;border-radius:16px;box-shadow:inset 0 1px #ffffff08,0 3px 6px #0002;min-height:clamp(90px,13.4vh,127px);gap:4px;font-size:clamp(11px,3.15vw,15px);letter-spacing:-.2px;font-weight:630;line-height:1.24}
+.lamp svg{color:#e0e5eb;width:32px;height:32px;margin:4px 0}.lamp:before{position:absolute;content:'';width:6px;height:6px;border-radius:50%;top:10px;right:10px;background:#525862}.lamp small{font-weight:500;font-size:10px;color:#9da6b1;letter-spacing:.5px}
+.lamp.lit{background:linear-gradient(155deg,#594019,#322719);border-color:#f8b334;color:#ffd27b}.lamp.lit:before{background:currentColor;box-shadow:0 0 10px currentColor}.lamp.lit small{color:inherit;opacity:.8}
+#light0 svg,#light1 svg{color:#ffbf46}#light11 svg{color:#ff7367}#light4 svg{color:#8fbbff}#light3 svg,#light2 svg{color:#7ed9ad}#light8 svg{color:#ffbd45}
+#light4.lit{background:#182f4b;border-color:#65a7ff;color:#a8cdff}#light2.lit,#light3.lit{background:#16372c;border-color:#56cb96;color:#9cedc3}.lamp.marked{outline:2px solid white;outline-offset:1px}
+#clearLights{background:#1c1f24;color:#e3e5e9;margin-top:14px}#clearLights svg{color:#ff987e}#hint{min-height:18px}#data{font-size:13px;color:#c4cbd2}#inputs,#work{color:#d0d5dc;font-size:14px}.overview{background:linear-gradient(115deg,#24282e,#181b1e);border:1px solid var(--edge);border-radius:17px;overflow:hidden;padding:15px}.overview .card{padding:0;margin:6px 0 0;background:none;border:none}.overview h2{margin:0;font-size:20px;color:var(--a)}.overview .full{background:#303338;min-height:44px}
+@media(max-height:700px) and (orientation:portrait){main{padding-top:12px}header{margin-bottom:9px}.pad{gap:6px;margin-top:9px}.lamp{min-height:80px;padding:5px 1px}.lamp svg{width:26px;height:26px;margin:2px 0}#clearLights{margin-top:9px;min-height:43px}.scene{margin:15px 0}}
+@media(min-width:570px) and (orientation:landscape){main{max-width:960px;padding:10px 16px 70px}header{margin-bottom:8px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.hero h1{font-size:24px}.hero p{font-size:13px;margin:6px 0}.hero .full{min-height:43px;padding:8px;font-size:14px}.foot{margin:10px 0}.pad{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:8px 0}.lamp{font-size:11.5px;min-height:clamp(77px,22vh,111px);padding:4px 1px;gap:2px}.lamp svg{width:27px;height:27px;margin:2px 0}.lamp:before{top:7px;right:7px}.pilot header{display:none}.pilot .row h1{font-size:22px;margin:0}.pilot .row{justify-content:flex-start}.pilot #hint{position:absolute;right:17px;top:21px;font-size:12px;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pilot #clearLights{min-height:40px;margin-top:8px;padding:8px}.pilot #msg:not(:empty)~#body #hint{position:static;max-width:100%;white-space:normal}nav{padding:5px}nav button{flex-direction:row;gap:7px;min-height:40px;font-size:13px}nav button svg{width:19px;height:19px}}
+.logo strong{font-size:18px}.logo b{font-size:15px}@media(max-width:375px){.logo b{display:none}}</style>
+<main><header><div class="logo"><svg viewBox="0 0 40 30"><path d="M1 23H9V7H20V23H31V7H39" stroke="#ffbf3d" stroke-width="4" fill="none"/></svg><strong>TerraCore <b>Control</b></strong></div><div id="badge">Offline</div></header>
+<div id="msg" role="status"></div><div id="body"></div><nav id="nav" hidden></nav></main>
+<script>
+const demoConfig={"schema":1,"active":0,"profiles":[{"name":"Volvo A60J - test","channels":[{"name":"Naped","reverse":false,"mode":2,"a":6,"b":5,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":50,"dead":5,"expo":30,"rampMs":300,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Skret","reverse":false,"mode":1,"a":1,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":50,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Pompa - OFF","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Wywrot","reverse":true,"mode":1,"a":4,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":35,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Swiatla","reverse":false,"mode":4,"a":7,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Robocze","reverse":false,"mode":4,"a":9,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Kogut","reverse":false,"mode":4,"a":10,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Awaryjne","reverse":false,"mode":4,"a":8,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":600,"incrementMs":2000},{"name":"Klakson","reverse":false,"mode":3,"a":13,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000}],"mixes":[{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0}]},{"name":"Unimog - test","channels":[{"name":"Naped","reverse":false,"mode":2,"a":6,"b":5,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":50,"dead":5,"expo":30,"rampMs":300,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Skret","reverse":false,"mode":1,"a":1,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":50,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Swiatla","reverse":false,"mode":4,"a":7,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Robocze","reverse":false,"mode":4,"a":9,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Kogut","reverse":false,"mode":4,"a":10,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"Awaryjne","reverse":false,"mode":4,"a":8,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":1500,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":600,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000}],"mixes":[{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0}]},{"name":"Profil 3","channels":[{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000}],"mixes":[{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0}]},{"name":"Profil 4","channels":[{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000},{"name":"","reverse":false,"mode":0,"a":0,"b":0,"shift":0,"min":1000,"center":1500,"max":2000,"safe":0,"scale":100,"dead":5,"expo":0,"rampMs":0,"timerMs":0,"blinkMs":0,"incrementMs":2000}],"mixes":[{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0},{"enabled":false,"source":0,"dest":1,"weight":100,"shift":0}]}]};
+const $=id=>document.getElementById(id),copy=o=>JSON.parse(JSON.stringify(o));
+const modes=['Wyłączony','Proporcjonalny','Dwa wejścia ±','Chwilowy','Włącz / wyłącz','Przód / tył','Przyrostowy','Pilot'];
+const keys=['Brak','LX','LY','RX','RY','LT','RT','A / ×','B / ○','X / □','Y / △','LB / L1','RB / R1','Góra','Dół','Lewo','Prawo','L3','R3'];
+const ranges={mode:[0,7],a:[0,18],b:[0,18],shift:[0,18],min:[900,2100],center:[900,2100],max:[900,2100],safe:[0,2100],scale:[0,100],dead:[0,50],expo:[0,100],rampMs:[0,10000],timerMs:[0,60000],blinkMs:[0,10000],incrementMs:[100,10000]};
+const desc={mode:'Tryb',a:'Wejście A',b:'Wejście B',shift:'Shift',min:'Minimum µs',center:'Neutral µs',max:'Maksimum µs',safe:'Failsafe µs',scale:'Skala %',dead:'Martwa strefa %',expo:'Expo %',rampMs:'Rampa ms',timerMs:'Timer ms',blinkMs:'Miganie ms',incrementMs:'Przyrost ms'};
+let cfg=null,baseline=null,live=null,demo=false,busy=false,tab=0,id=0,callbacks={},generation=0,polling=false;
+function note(t){$('msg').textContent=t}
+function call(cmd,obj){return new Promise((ok,no)=>{const n=++id;callbacks[n]={ok,no};Receiver.call(n,cmd,JSON.stringify(obj||{}))})}
+function reply(n,ok,s){const cb=callbacks[n];delete callbacks[n];if(!cb)return;try{if(ok)cb.ok(JSON.parse(s));else cb.no(Error(s))}catch(e){cb.no(Error('Nieprawidłowa odpowiedź odbiornika'))}}
+function required(ok,msg){if(!ok)throw Error(msg)}
+function validate(c){
+ const num=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b, name=n=>typeof n==='string'&&!n.includes('\0')&&new TextEncoder().encode(n).length<=24;
+ required(c.schema===1&&num(c.active,0,3)&&Array.isArray(c.profiles)&&c.profiles.length===4,'Wymagany format RC20 v1 z 4 profilami.');
+ c.profiles.forEach((p,i)=>{
+ const t='Profil '+(i+1)+' · ';required(name(p.name)&&p.channels.length===20&&p.mixes.length===8,t+'sprawdź nazwę (24 bajty) i liczbę kanałów.');
+ p.channels.forEach((x,j)=>{let l=t+'CH'+(j+1)+' · ';required(name(x.name)&&typeof x.reverse==='boolean',l+'sprawdź nazwę i odwrócenie.');
+ if(x.mode===7)required(j>=9&&x.safe<x.max&&!p.mixes.some(m=>m.enabled&&(m.source===j||m.dest===j)),l+'pilot wymaga CH10–20 bez miksera oraz safe < max.');for(let k in ranges)required(num(x[k],...ranges[k]),l+desc[k]+' poza zakresem '+ranges[k].join('–'));
+ required(x.min<x.center&&x.center<x.max&&(!x.safe||x.safe>=900)&&(!x.blinkMs||x.blinkMs>=200),l+'sprawdź kolejność impulsów, failsafe i miganie.')});
+ p.mixes.forEach((x,j)=>required(typeof x.enabled==='boolean'&&num(x.source,0,19)&&num(x.dest,0,19)&&x.source!==x.dest&&num(x.weight,-100,100)&&num(x.shift,0,18),t+'sprawdź mikser '+(j+1)));
+ });required(new TextEncoder().encode(JSON.stringify(c)).length<=48000,'Konfiguracja przekracza 48 kB.');return c
+}
+function checked(s){required(['armed','dirty','fault','connected','fresh','pending','saving'].every(k=>typeof s[k]==='boolean')&&Array.isArray(s.pulses)&&s.pulses.length===20&&Array.isArray(s.inputs)&&s.inputs.length===19&&Number.isInteger(s.active)&&s.active>=0&&s.active<4,'Nieznana wersja odbiornika');return s}
+function equal(a,b){if(a===b)return true;if(!a||!b||typeof a!=='object'||typeof b!=='object')return false;return Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>equal(a[k],b[k]))}
+function changed(){return !equal(cfg,baseline)}
+const lightNames=['Lewy','Prawy','Pozycyjne','Mijania','Drogowe','Przeciwmgłowe','Robocze przód','Robocze tył','Kogut','Kabina','Klakson','Awaryjne'];
+const paths=[
+'M21 9H11V4L2 12l9 8v-5h10Z',
+'M3 9h10V4l9 8-9 8v-5H3Z',
+'M8 6q-8 6 0 12h2V6Zm8 0q8 6 0 12h-2V6ZM3 5L1 3m20 2 2-2M3 19l-2 2m20-2 2 2',
+'M12 5Q31 12 12 19ZM8 6 2 9m6 2-6 3m6 2-6 3',
+'M12 5Q31 12 12 19ZM8 6H2m6 6H2m6 6H2',
+'M13 6Q31 12 13 18ZM9 6 2 9m7 2-7 3m7 2-7 3M5 3q4 4 0 9t0 9',
+'M3 9h18v10H3Zm4-4L5 2m7 3V1m5 4 2-3M8 12v4m4-4v4m4-4v4',
+'M3 5h18v10H3Zm4 14-2 3m7-3v4m5-4 2 3M8 8v4m4-4v4m4-4v4',
+'M4 20h16M6 17l1-7q5-6 10 0l1 7ZM12 4V1M5 6 2 3m17 3 3-3',
+'M3 10h18L16 4H8ZM12 14v7m-5-7-3 5m13-5 3 5',
+'M2 9h5l7-5v16l-7-5H2Zm16 0q3 3 0 6m2-10q6 7 0 14',
+'M12 2 1 21h22ZM12 9v5m0 3v.4'];
+let order=[0,11,1,2,3,4,5,6,7,8,9,10],arrange=false,selected=-1,dm=0,hornTimer;
+try{let v=JSON.parse(Receiver.layout());if(Array.isArray(v)&&v.length===12&&new Set(v).size===12&&v.every(i=>Number.isInteger(i)&&i>=0&&i<12))order=v}catch(e){}
+function panel(body){
+ const top=add(body,'div',null,'row');add(top,'h1','Pilot');let sort=add(top,'button',arrange?'Gotowe':'Zmień układ');icon(sort,arrange?11:8);sort.disabled=busy;
+ sort.onclick=()=>{arrange=!arrange;selected=-1;render()};
+ add(body,'div',null,'sub').id='hint';
+ const pad=add(body,'div',null,'pad');
+ for(let i of order){
+  let key=add(pad,'button',null,'lamp');key.id='light'+i;key.dataset.key=i;
+  key.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>';
+  add(key,'span',lightNames[i]);add(key,'small',i===11?'CH10 + 11':'CH'+(10+i));
+  key.onclick=()=>{if(!arrange){command(i);return}
+   if(selected<0)selected=i;else{let a=order.indexOf(selected),b=order.indexOf(i);[order[a],order[b]]=[order[b],order[a]];selected=-1;try{Receiver.storeLayout(JSON.stringify(order))}catch(e){}}
+   render()}
+ }
+ add(body,'button','Wyłącz cały pilot','full').id='clearLights';icon($('clearLights'),9);$('clearLights').onclick=()=>command(12);
+ if(!demo){
+  const setup=add(body,'button','Przypisz wolne CH10–20','full');setup.id='setupPilot';
+  setup.onclick=()=>{
+   if(!confirm('Przypisać wolne kanały w wybranym profilu? Sprawdź przewody. OFF = 1500 µs, ON = 2000 µs. Zmiany pozostaną lokalne do zastosowania i zapisu.'))return;
+   const prof=cfg.profiles[cfg.active];let n=0;
+   for(let j=9;j<20;j++){
+    if(prof.channels[j].mode!==0||prof.channels[j].name||prof.mixes.some(m=>m.enabled&&(m.source===j||m.dest===j)))continue;
+    prof.channels[j]={...demoConfig.profiles[3].channels[j],name:lightNames[j-9],mode:7,safe:1500};n++;
+   }
+   note(n?'Przypisano '+n+' kanałów. Sprawdź je w zakładce Kanały, potem przejdź do Zapisu.':'Nie ma wolnych, nienazwanych kanałów.');update()
+  };
+  add(body,'p','Tylko do modułów oświetlenia i dźwięku sterowanych impulsem RC. Po utracie Wi-Fi światła zachowują stan do rozbrojenia.','sub')
+ }
+}
+function canSend(){return demo||!!(live&&live.panel===2&&live.armed&&live.fresh&&live.session&&!live.dirty&&!live.fault&&!live.pending&&!live.saving&&live.active===cfg.active&&!changed())}
+function drawPanel(){
+ if(!$('hint'))return;
+ const mask=demo?dm:live?.lights||0,allowed=demo?4095:live?.available||0;
+ $('hint').textContent=arrange?'Dotknij dwóch przycisków, aby zamienić je miejscami.':demo?'Symulacja bez połączenia z modelem':!live?'Brak połączenia. Stan świateł nieznany.':live.panel!==2?'Pilot wymaga firmware RC20 v0.2.':changed()||live.dirty?'Zastosuj i zapisz ustawienia.':!allowed?'Przypisz kanały do pilota.':!canSend()?'Wymagany aktywny pad i uzbrojony odbiornik bez błędów.':'Stan z ESP32 · profil '+(live.active+1);
+ for(let i of order){const a=$('light'+i);a.disabled=busy||(!arrange&&(!canSend()||!(allowed&(1<<i))));a.classList.toggle('lit',!!(mask&(1<<i)));a.classList.toggle('marked',arrange&&selected===i);a.setAttribute('aria-pressed',String(!!(mask&(1<<i))))}
+ $('clearLights').disabled=busy||arrange||!canSend();if($('setupPilot'))$('setupPilot').disabled=busy||!live||live.panel!==2||live.armed||arrange;
+}
+async function command(i){
+ if(busy||!canSend()||arrange)return;
+ note('');
+ if(demo){
+  if(i===12)dm=0;else if(i===10){dm|=1024;clearTimeout(hornTimer);hornTimer=setTimeout(()=>{dm&=~1024;drawPanel()},400)}
+  else if([0,1,11].includes(i))dm=(dm&~2051)|((dm&(1<<i))?0:1<<i);
+  else dm^=1<<i;
+  drawPanel();return
+ }
+ let s=live;busy=true;update();
+ try{
+  let q=await call('light',{key:i,on:i!==12&&(i===10||!(s.lights&(1<<i))),session:s.session,revision:s.revision,profile:s.active});
+  required(q.ok,'Brak potwierdzenia');live=checked(await call('state'));
+  required(live.session===s.session&&live.revision!==s.revision,'Sprawdź stan odbiornika.')
+ }catch(e){live=null;note('Nie potwierdzono polecenia. Sprawdź stan pilota.')}finally{busy=false;update()}
+}
+
+const icons=[
+'M3 12h4l3-8 4 16 3-8h4',
+'M5 3v7m0 4v7m7-18v12m0 4v2m7-18v3m0 4v11M2 10h6v4H2zM9 15h6v4H9zM16 6h6v4h-6z',
+'M3 5h4c4 0 6 14 10 14h4m-3-3 3 3-3 3M3 19h4c1 0 2-1 3-3m4-8 3-3h4m-3-3 3 3-3 3',
+'M4 3h13l4 4v14H3V3ZM8 3v6h8V3M7 21v-8h10v8',
+'M2 5h8v6H2zM14 5h8v6h-8zM2 15h8v5H2zM14 15h8v5h-8z',
+'M2 8q10-9 20 0M5 12q7-7 14 0m-11 4q4-4 8 0m-4 4h.1',
+'M9 7l8 5-8 5ZM22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+'M7 6h10q4 0 5 10 0 6-6 0H8q-6 6-6 0Q3 6 7 6ZM6 11h4m-2-2v4m7-1h.1m2-2h.1',
+'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+'M12 2v10M6 5a9 9 0 1 0 12 0',
+'M5 12h14m-6-6 6 6-6 6',
+'M5 12l5 5L20 6',
+'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+'M12 15V3m-5 5 5-5 5 5M4 16v5h16v-5'];
+function icon(el,n){el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[n]+'"/></svg>')}
+function launch(){
+ dm=0;arrange=false;selected=-1;generation++;cfg=baseline=live=null;demo=false;tab=0;$('badge').textContent='Offline';$('nav').hidden=true;note('');
+ document.body.className='';$('badge').dataset.state='off';
+ $('body').innerHTML=`<section class="hero"><svg class="scene" viewBox="0 0 400 205" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1b242e"/><stop offset="1" stop-color="#62636a"/></linearGradient>
+<linearGradient id="paint" x2=".22" y2="1"><stop stop-color="#ffdc67"/><stop offset=".6" stop-color="#ffb416"/><stop offset="1" stop-color="#cc7100"/></linearGradient>
+<linearGradient id="glass" x2=".28" y2="1"><stop stop-color="#93b9c9"/><stop offset="1" stop-color="#223441"/></linearGradient>
+<g id="tyre">
+<circle r="35" fill="#101214" stroke="#080b0f" stroke-width="4" stroke-dasharray="6 3"/><circle r="29" fill="none" stroke="#333940" stroke-width="3"/><circle r="22" fill="#171c22" stroke="#4b5053"/>
+<circle r="17" fill="#eba118" stroke="#fdd45d" stroke-width="2"/><circle r="13" fill="#633e14" stroke="#9e640c"/><circle r="10" stroke="#ffc137" stroke-dasharray="2 3.24" stroke-width="2.5"/><circle r="6.8" fill="#d1840a" stroke="#ffca30"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H400V205H0Z"/><circle cx="292" cy="72" r="52" fill="#ffbf3f"/>
+<path fill="#414956" d="M0 74L49 39 69 51 115 18 153 53 187 38 264 85 316 52 334 63 384 26 400 36V185H0Z"/>
+<path fill="#5b6269" d="M49 39L23 73 68 51ZM115 18L76 60 96 53 104 60ZM187 38L142 79 183 61ZM384 26L345 88 365 71Z"/>
+<path fill="#29313a" d="M0 68L32 80 67 72 115 98 157 74 245 118 308 85 341 88 400 53V200H0Z"/>
+<path fill="#1e252c" d="M0 124L64 110 223 160 400 95V205H0Z"/>
+<path fill="#383b3c" d="M0 163L122 151 400 165V205H0Z"/>
+<path stroke="#505255" d="M0 177H125M350 172H400M87 194H251M277 187H388M23 189H51"/>
+<ellipse cx="198" cy="176" rx="178" ry="9" fill="#131618"/>
+<g stroke="#11161a" stroke-width="3" stroke-linejoin="round">
+<path fill="#272b2e" d="M29 111L143 97 169 118H360V145H197L177 136 153 147H32Z"/>
+<path fill="url(#paint)" d="M153 44H212L228 57H372L355 115H204L176 55H153Z"/>
+<path fill="#ac6508" d="M192 64H367L352 107H210Z" stroke="none"/>
+<path fill="#e99a12" stroke="none" d="M196 65H235L242 101H212ZM241 65H278L277 101H247ZM284 65H319L313 101H282ZM324 65H363L351 101H318Z"/>
+<path stroke="#ffe081" d="M182 54H214M201 60H368M209 110H353"/>
+<path fill="#fcb726" d="M30 90L82 81 96 45H145L158 89V126H32Z"/>
+<path fill="#191f26" d="M80 86L94 43H148L157 86Z"/>
+<path fill="url(#glass)" d="M86 82L97 49H112V82ZM117 49H143L151 82H117Z"/>
+<path fill="#2a3d48" stroke="none" d="M118 51H143L118 77Z"/>
+<path fill="#ffcb46" d="M88 45L93 39H149L155 45Z"/>
+<path fill="#ff863b" d="M125 38V32H133V38Z"/>
+<path fill="#252c32" d="M163 105V60L170 56V103Z"/>
+<path fill="url(#paint)" d="M24 96L80 85 107 93V110H25Z"/>
+<path d="M35 94H76M36 100H73M35 106H68M121 93H129M151 99V124M116 88V108"/>
+<path fill="#151c23" d="M16 111H65L53 139H18Z"/>
+<path fill="#fff3bc" d="M19 113H37V123H19Z"/>
+<path fill="#f6af18" d="M18 127H49L43 140H17Z"/>
+<path fill="#333b43" d="M48 119L63 102H113L136 126 124 131 111 114H69L56 129Z"/>
+<path fill="#333b43" d="M190 125L206 110H337L355 125 348 130 334 119H209L196 132Z"/>
+<path stroke="#9cabb2" stroke-width="2" d="M135 105V144H151V105M136 118H150M136 127H150M136 136H150"/>
+<path stroke="#e5a528" stroke-width="4" d="M157 128H183M158 134H183"/>
+</g>
+<use href="#tyre" x="89" y="141"/><use href="#tyre" x="235" y="141"/><use href="#tyre" x="313" y="141"/>
+</svg>
+<div><h1>Połącz swój model</h1><p>Wybierz sieć Wi-Fi <b>RC20-CONFIG</b> w telefonie. Pozostań w niej, nawet jeśli Android zgłosi brak internetu.</p><button id="link" class="primary full">Połącz z odbiornikiem</button><button id="test" class="full">Otwórz demo offline</button></div></section><div class="foot">Telefon obsługuje światła i klakson. Do jazdy oraz uzbrajania modelu użyj pada.</div>`;
+ icon($('link'),5);icon($('test'),6);icon(document.querySelector('.foot'),7);
+ $('link').onclick=()=>start(false);$('test').onclick=()=>start(true)
+}
+async function start(d){
+ if(busy)return;busy=true;note(d?'':'Łączenie z 192.168.4.1…');
+ try{demo=d;live=d?null:checked(await call('state'));cfg=validate(d?copy(demoConfig):await call('read'));baseline=copy(cfg);note('');render()}
+ catch(e){launch();note('Nie udało się połączyć. '+e.message)}finally{busy=false;update()}
+}
+function backPanel(){if(busy)return true;let open=document.querySelector('details[open]');if(open){open.open=false;return true}if(!cfg)return false;if(tab){tab=0;render()}else if(!changed()||confirm('Porzucić zmiany na telefonie?'))launch();return true}
+function add(parent,type,text,cls){let a=document.createElement(type);if(text!=null)a.textContent=text;if(cls)a.className=cls;parent.append(a);return a}
+function edit(parent,obj,k,label,choices,fn){
+ let box=add(parent,'label',label),a=add(box,choices?'select':'input');let bool=typeof obj[k]==='boolean';
+ if(choices)choices.forEach((v,i)=>{let opt=add(a,'option',v);opt.value=i});
+ else if(bool){a.type='checkbox';a.checked=obj[k]}
+ else if(k!=='name'){a.type='number';a.inputMode=k==='weight'?'text':'numeric';if(ranges[k]){a.min=ranges[k][0];a.max=ranges[k][1]}}
+ else a.maxLength=24;
+ if(!bool)a.value=obj[k]??'';
+ a.oninput=()=>{obj[k]=bool?a.checked:k==='name'?a.value:a.value===''?null:Number(a.value);if(fn)fn();update()};return a
+}
+function render(){document.body.className=tab===4?'pilot':'';
+ let body=$('body'),nav=$('nav');nav.hidden=false;nav.replaceChildren();body.replaceChildren();
+ ['Status','Kanały','Miksery','Zapis','Pilot'].forEach((t,i)=>{let a=add(nav,'button',t,tab===i?'sel':'');icon(a,i);a.onclick=()=>{if(!busy){tab=i;render();window.scrollTo(0,0)}}});
+ const p=cfg.profiles[cfg.active];
+ if(tab===0){
+ add(body,'h1','Odbiornik');let summary=add(body,'section',null,'overview');let model=add(summary,'h2',p.name);let card=add(summary,'div',null,'card');add(card,'div').id='data';let openPilot=add(summary,'button','Otwórz pilot','full');icon(openPilot,8);openPilot.onclick=()=>{if(!busy){tab=4;render();window.scrollTo(0,0)}};
+ add(body,'h2','Profil do edycji');let select=edit(body,cfg,'active','Wybierz model',cfg.profiles.map((v,i)=>(i+1)+' · '+v.name),render);
+ edit(body,p,'name','Nazwa profilu',null,()=>{model.textContent=p.name;select.selectedOptions[0].textContent=(cfg.active+1)+' · '+p.name});
+ add(body,'p','Zmiana profilu na telefonie wymaga wysłania i zapisu w odbiorniku.','sub');
+ add(body,'h2','Wejścia pada');add(body,'div',null,'card').id='inputs';
+ add(body,'button',demo?'Zamknij demo':'Rozłącz','full').onclick=backPanel
+ }else if(tab===1){
+ add(body,'h1','Kanały PWM');add(body,'p',p.name+' · 50 Hz');add(body,'div','Failsafe 0 wyłącza impulsy. Wartość neutralną dobierz do osprzętu.','sub');
+ p.channels.forEach((x,i)=>{
+ let d=add(body,'details'),s=add(d,'summary');add(s,'div','CH'+(i+1),'num');let title=add(s,'span',x.name||'Wolny');add(s,'em').id='v'+i;add(add(d,'div',null,'track'),'i').id='bar'+i;
+ d.ontoggle=()=>{if(!d.open||d.querySelector('label'))return;
+ edit(d,x,'name','Nazwa kanału',null,()=>title.textContent=x.name||'Wolny');if(i>=9)add(d,'p','Pilot · '+lightNames[i-9]+' · używa tylko Failsafe (wył.) i Maksimum (wł.).','sub');let g=add(d,'div',null,'grid');for(let k in ranges)edit(g,x,k,desc[k],k==='mode'?(i>=9?modes:modes.slice(0,7)):['a','b','shift'].includes(k)?keys:null);edit(g,x,'reverse','Odwróć kierunek')}
+ })
+ }else if(tab===2){
+ add(body,'h1','Miksery');add(body,'p',p.name+' · waga od −100 do 100%');let ch=p.channels.map((x,i)=>'CH'+(i+1)+' '+x.name);
+ p.mixes.forEach((m,i)=>{let d=add(body,'details'),s=add(d,'summary');add(s,'span','Mikser '+(i+1));let info=add(s,'em');let summary=()=>info.textContent=m.enabled?'CH'+(m.source+1)+' → CH'+(m.dest+1):'Wyłączony';summary();
+ let g=add(d,'div',null,'grid');edit(g,m,'source','Źródło',ch,summary);edit(g,m,'dest','Cel',ch,summary);edit(g,m,'weight','Waga %');edit(g,m,'shift','Shift',keys);edit(g,m,'enabled','Aktywny',null,summary)})
+ }else{
+ if(tab===4){panel(body);update();return}add(body,'h1','Konfiguracja');add(body,'div',null,'card').id='work';
+ add(body,'p',demo?'Demo działa lokalnie. Eksportuj plik, aby zachować zmiany.':'Odłącz zasilanie napędu i pompy. Po zastosowaniu zmian wyjścia PWM zostaną wyłączone. Zapis do pamięci włączy impulsy failsafe.');
+ let btn=(id,t,fn,cls='')=>{let a=add(body,'button',t,'full '+cls);a.id=id;if(id==='export')icon(a,12);if(id==='import')icon(a,13);a.onclick=fn};
+ if(!demo){btn('apply','1. Zastosuj w ESP32',()=>write(false),'primary');btn('save','2. Zapisz w pamięci',()=>write(true));btn('reload','Odczytaj ponownie',()=>{if(!busy&&(!changed()||confirm('Odrzucić zmiany lokalne?')))start(false)})}
+ add(body,'h2','Kopia ustawień');btn('export','Eksportuj JSON',()=>{try{Receiver.files(JSON.stringify(validate(cfg)))}catch(e){note(e.message)}});btn('import','Importuj JSON',()=>Receiver.files(''))
+ }
+ update()
+}
+function importFile(s){try{if(!cfg||busy)return;let next=validate(JSON.parse(s));if(changed()&&!confirm('Zastąpić zmiany lokalne?'))return;cfg=next;render();note('Plik wczytany na telefon.')}catch(e){note(e.message)}}
+function update(){
+ if(!cfg)return;
+ if(tab===4)drawPanel();
+ let s=live;$('badge').dataset.state=demo?'demo':!s||s.fault||s.armed?'alert':'ready';$('badge').textContent=demo?'DEMO · offline':!s?'Brak połączenia':s.fault?'Błąd I²C':s.armed?'Uzbrojony':'Rozbrojony';
+ if($('data'))$('data').textContent=demo?'Symulacja · 20 kanałów · 4 profile':s?'Profil '+(s.active+1)+' · '+(s.fresh?'Pad aktywny · '+s.age+' ms':'Brak świeżych danych pada')+' · '+(s.dirty?'Oczekuje na zapis':'Pamięć zapisana'):'Oczekiwanie na odbiornik';
+ if($('inputs'))$('inputs').textContent=demo?'Demo nie odczytuje pada.':s&&s.fresh?s.inputs.map((v,i)=>i&&Math.abs(v)>.05?keys[i]+' '+Number(v).toFixed(2):'').filter(Boolean).join(' · ')||'Wszystkie wejścia neutralne':'Brak danych';
+ if(tab===1)cfg.profiles[cfg.active].channels.forEach((x,i)=>{let v=demo?(x.mode?x.safe:0):s&&cfg.active===s.active?s.pulses[i]:null;$('v'+i).textContent=v===null?'—':v?v+' µs':'OFF';$('bar'+i).style.width=Math.max(0,Math.min(100,(v-900)/12))+'%'});
+ if($('work'))$('work').textContent=cfg.profiles[cfg.active].name+' · '+(changed()?'Zmiany na telefonie':demo?'Profil demonstracyjny':!s?'Stan nieznany':s.dirty?'Zmiany w RAM odbiornika':'Bez lokalnych zmian');
+ if($('apply')){let block=busy||!s||s.armed||s.fault||s.saving||s.pending;$('apply').disabled=block||!changed();$('save').disabled=block||changed()||!s.dirty;$('reload').disabled=busy}
+}
+async function write(save){
+ if(busy||demo||!cfg)return;
+ try{
+ validate(cfg);if(!confirm('Czy napęd i pompa są odłączone? '+(save?'Zapis włączy impulsy failsafe.':'Zastosowanie wyłączy PWM.')))return;
+ busy=true;update();const target=copy(cfg);
+ const check=async()=>{let s=checked(await call('state'));required(!s.armed&&!s.fault&&!s.pending&&!s.saving,'Odbiornik zablokowany lub zajęty.');return s};
+ await check();required(equal(await call('read'),baseline),'Konfiguracja zmieniona poza aplikacją. Odczytaj ją ponownie.');
+ let before=await check();required(!save||before.dirty,'Brak zmian do zapisu.');
+ let result=await call(save?'save':'apply',save?{}:target);required(save?result.saved:result.queued,'Brak potwierdzenia.');
+ for(let i=0;i<8;i++){await new Promise(r=>setTimeout(r,200));live=checked(await call('state'));if(!live.pending&&!live.saving&&live.dirty!==save)break}
+ required(!live.pending&&!live.saving&&live.dirty!==save&&live.active===target.active&&equal(await call('read'),target),'Nie potwierdzono operacji. Odczytaj ustawienia.');
+ baseline=target;note(save?'Zapisano w pamięci ESP32.':'Zastosowano w RAM. Zapisz w pamięci.')
+ }catch(e){note(e.message+' Sprawdź stan przed ponowną próbą.')}finally{busy=false;update()}
+}
+setInterval(async()=>{if(!cfg||demo||busy||polling||document.hidden)return;let g=generation;polling=true;
+ try{let s=checked(await call('state'));if(g===generation&&!busy)live=s}catch(e){if(g===generation&&!busy)live=null}finally{polling=false;update()}},850);
+launch()
+</script></html>
