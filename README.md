@@ -20,7 +20,7 @@ The accessory panel has 12 buttons on 11 channels. Hazard lights use both indica
 
 ## Try it without hardware
 
-1. Open [the app interface](android/app/src/main/assets/index.html) locally in a browser after downloading the repository, or install a test APK on Android 8 or later.
+1. Open [![Launch Demo](https://img.shields.io/badge/▶_Launch_Interactive_Demo-FFB800?style=for-the-badge&logoColor=black)](https://doniu112.github.io/TerraCore-RC/android/app/src/main/assets/index.html) locally in a browser after downloading the repository, or install a test APK on Android 8 or later.
 2. Select **Otwórz demo offline**, then **Pilot**. Tap **Zmień układ** and select two buttons to swap them.
 3. Explore **Kanały** (channels) and **Miksery** (mixers). Demo changes stay in the current session unless exported.
 
